@@ -14,45 +14,45 @@
     .logo { font-size: 22px; font-weight: bold; color: #38bdf8; }  
     .logo span { background: #6366f1; color: white; padding: 2px 8px; border-radius: 6px; font-size: 15px; margin-left: 5px; }  
     .settings-icon { font-size: 20px; cursor: pointer; user-select: none; padding: 5px; }  
-  
+
     .container { padding: 15px; max-width: 500px; margin: 0 auto; }  
     .card { background: #1e293b; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #334155; }  
-  
+
     .balance-title { font-size: 14px; color: #94a3b8; }  
     .balance-amount { font-size: 28px; font-weight: bold; color: #4ade80; margin: 5px 0; }  
-  
+
     .btn { width: 100%; padding: 12px; background: #6366f1; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; text-align: center; text-decoration: none; display: block; }  
     .btn:hover { background: #4f46e5; }  
     .btn-approve { background: #16a34a; margin-top: 5px; flex: 1; }  
     .btn-delete { background: #dc2626; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold; }  
-  
+
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }  
     .stat-box { background: #0f172a; padding: 10px; border-radius: 8px; text-align: center; }  
     .stat-val { font-size: 18px; font-weight: bold; color: #38bdf8; }  
     .stat-lbl { font-size: 12px; color: #94a3b8; }  
-  
+
     input, select, textarea { width: 100%; padding: 10px; margin-top: 6px; margin-bottom: 10px; background: #0f172a; border: 1px solid #334155; color: white; border-radius: 6px; }  
     label { font-size: 13px; color: #cbd5e1; }  
-  
+
     .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; display: flex; justify-content: space-around; padding: 10px 5px; border-top: 1px solid #334155; z-index: 100; }  
     .nav-item { color: #94a3b8; text-decoration: none; font-size: 11px; text-align: center; cursor: pointer; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; }  
     .nav-item.active { color: #38bdf8; font-weight: bold; }  
-  
+
     .nav-badge { position: absolute; top: 2px; right: 22%; background: #ef4444; color: white; border-radius: 50%; padding: 1px 5px; font-size: 9px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; }  
-  
+
     .page { display: none; }  
     .page.active { display: block; }  
-  
+
     .quiz-option { background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 8px; margin-top: 8px; cursor: pointer; font-size: 14px; }  
     .quiz-option:hover { border-color: #38bdf8; background: #1e293b; }  
     .timer-box { font-size: 16px; font-weight: bold; color: #f59e0b; margin-bottom: 10px; text-align: right; }  
-  
+
     .admin-tabs { display: flex; gap: 6px; margin-bottom: 15px; flex-wrap: wrap; }  
     .admin-tab-btn { flex: 1; min-width: 110px; padding: 8px 5px; background: #334155; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; font-size: 11px; position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; text-align: center; }  
     .admin-tab-btn.active { background: #6366f1; }  
-  
+
     .red-badge { background: #ef4444; color: white; border-radius: 50%; padding: 2px 5px; font-size: 10px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; }  
-  
+
     .user-card { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid #334155; display: flex; flex-direction: column; gap: 6px; }  
     .user-avatar { width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #6366f1); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #ffffff; border: 2px solid #38bdf8; }  
     .notice-box { background: #3f3f46; border-left: 4px solid #f59e0b; padding: 10px; border-radius: 6px; margin: 10px 0; font-size: 12px; color: #fef08a; }  
@@ -68,7 +68,7 @@
     <!-- HOME PAGE -->  
     <div id="homePage" class="page active">  
       <div class="card">  
-        <h3>CerdionQuiz (500+ የተመረጡ ጥያቄዎች)</h3>  
+        <h3>CerdionQuiz (የማይደጋገሙ ጥያቄዎች)</h3>  
         <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">  
           10 ጥያቄዎችን በ 1 ደቂቃ ውስጥ በመመለስ 200 ብር ያሸንፉ! 8 እና ከዚያ በላይ ያገኙ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።  
         </p>  
@@ -174,7 +174,7 @@
 
           <label>Transaction ID ወይም Screenshot (አንዱን ብቻ መሙላት በቂ ነው)</label>  
           <input type="text" id="depTxId" placeholder="Transaction ID (አማራጭ)">  
-            
+
           <label style="font-size: 11px; color: #94a3b8;">ወይም የክፍያ ስክሪንሾት ፋይል ይምረጡ</label>  
           <input type="file" id="depScreenshot" accept="image/*" style="padding: 6px; background: #0f172a; border: 1px solid #334155;">  
 
@@ -290,37 +290,37 @@
       appId: "1:11951685719:web:4333366...",  
       measurementId: "G-4VVZT67XEC"  
     };  
-  
+
     firebase.initializeApp(firebaseConfig);  
     const db = firebase.database();  
-  
+
     let clickCount = 0;  
     let isApprovedUser = localStorage.getItem('ky_isApproved') === 'true';  
     let registeredName = localStorage.getItem('ky_registeredName') || '';  
-  
+
     let realBalance = isApprovedUser ? (parseFloat(localStorage.getItem('ky_realBalance')) || 0.00) : 0.00;  
     let wonBalance = isApprovedUser ? (parseFloat(localStorage.getItem('ky_wonBalance')) || 0.00) : 0.00;  
     let inviteCount = parseInt(localStorage.getItem('ky_inviteCount')) || 0;  
     let demoBalance = 500.00;  
     let lastReadMsgCount = parseInt(localStorage.getItem('ky_lastReadMsgCount')) || 0;  
-      
+
     let userRefCode = localStorage.getItem('ky_refCode');  
     if (!userRefCode) {  
       userRefCode = 'KY-' + Math.floor(1000 + Math.random() * 9000);  
       localStorage.setItem('ky_refCode', userRefCode);  
     }  
-  
+
     const currentUrl = window.location.origin + window.location.pathname;  
     const fullRefLink = currentUrl + '?ref=' + userRefCode;  
     document.getElementById('userReferralLink').value = fullRefLink;  
-  
+
     const urlParams = new URLSearchParams(window.location.search);  
     const usedRefCode = urlParams.get('ref') || '';  
-  
+
     function updateProfileDisplay() {  
       let displayNameEl = document.getElementById('displayProfileName');  
       let ppAvatarEl = document.getElementById('userPPAvatar');  
-  
+
       if (isApprovedUser && registeredName) {  
         displayNameEl.innerText = registeredName;  
         ppAvatarEl.innerText = registeredName.charAt(0).toUpperCase();  
@@ -330,20 +330,20 @@
         realBalance = 0.00;  
         wonBalance = 0.00;  
       }  
-  
+
       document.getElementById('userBalance').innerText = realBalance.toFixed(2) + ' ETB';  
       document.getElementById('wonAmount').innerText = wonBalance.toFixed(2) + ' ETB';  
       document.getElementById('refCount').innerText = inviteCount;  
     }  
-  
+
     updateProfileDisplay();  
-  
+
     let currentAdminTab = 'dep';  
     let depositRequests = [];  
     let membersList = [];  
     let withdrawRequests = [];  
     let userPrivateMessages = [];  
-  
+
     // Realtime Database Listeners  
     db.ref('depositRequests').on('value', (snapshot) => {  
       const data = snapshot.val();  
@@ -353,7 +353,7 @@
         renderAdminPanel();  
       }  
     });  
-  
+
     db.ref('withdrawRequests').on('value', (snapshot) => {  
       const data = snapshot.val();  
       withdrawRequests = data ? Object.values(data) : [];  
@@ -362,11 +362,11 @@
         renderAdminPanel();  
       }  
     });  
-  
+
     db.ref('membersList').on('value', (snapshot) => {  
       const data = snapshot.val();  
       membersList = data ? Object.values(data) : [];  
-  
+
       let currentMember = membersList.find(m => m.refCode === userRefCode || (registeredName && m.name === registeredName));  
       if (currentMember) {  
         isApprovedUser = true;  
@@ -377,16 +377,16 @@
         localStorage.setItem('ky_realBalance', realBalance);  
         updateProfileDisplay();  
       }  
-  
+
       let myInvitedList = membersList.filter(m => m.refCodeUsed === userRefCode);  
       inviteCount = myInvitedList.length;  
       document.getElementById('refCount').innerText = inviteCount;  
-  
+
       if(document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'mem') {  
         renderAdminPanel();  
       }  
     });  
-  
+
     db.ref('privateMessages').on('value', (snapshot) => {  
       const data = snapshot.val();  
       let allMsgs = data ? Object.values(data) : [];  
@@ -394,9 +394,9 @@
         userPrivateMessages = allMsgs.filter(m => m.userName === registeredName);  
         let msgListEl = document.getElementById('userMessagesList');  
         let msgBadge = document.getElementById('msgBadge');  
-  
+
         let unreadCount = userPrivateMessages.length - lastReadMsgCount;  
-  
+
         if (userPrivateMessages.length > 0) {  
           if (unreadCount > 0 && !document.getElementById('messagesPage').classList.contains('active')) {  
             msgBadge.innerText = unreadCount;  
@@ -404,7 +404,7 @@
           } else {  
             msgBadge.style.display = 'none';  
           }  
-  
+
           msgListEl.innerHTML = userPrivateMessages.map(m => `  
             <div style="background: #0f172a; padding: 10px; border-radius: 8px; border-left: 4px solid #38bdf8; font-size: 13px;">  
               <div>${m.message}</div>  
@@ -417,7 +417,7 @@
         }  
       }  
     });  
-  
+
     function handleSettingsClick() {  
       clickCount++;  
       if (clickCount >= 5) {  
@@ -433,20 +433,20 @@
         }  
       }  
     }  
-  
+
     function switchNavTab(pageId, el) {  
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));  
       if(el) el.classList.add('active');  
-  
+
       if (pageId === 'messagesPage') {  
         lastReadMsgCount = userPrivateMessages.length;  
         localStorage.setItem('ky_lastReadMsgCount', lastReadMsgCount);  
         document.getElementById('msgBadge').style.display = 'none';  
       }  
-  
+
       showPage(pageId);  
     }  
-  
+
     function showSubPage(id) {  
       const ids = ['depSubPage', 'withSubPage', 'refSubPage'];  
       ids.forEach(s => {  
@@ -458,19 +458,19 @@
         }  
       });  
     }  
-  
+
     function showPage(pageId) {  
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));  
       document.getElementById(pageId).classList.add('active');  
     }  
-  
+
     function copyReferralLink() {  
       let input = document.getElementById('userReferralLink');  
       input.select();  
       document.execCommand("copy");  
       alert('የሪፈራል ሊንክዎ ኮፒ ተደርጓል! 📋');  
     }  
-  
+
     function resetAppAccount() {  
       if (confirm('እርግጠኛ ነዎት ይህንን አካውንት አጥፍተው አዲስ መጀመር ይፈልጋሉ?')) {  
         localStorage.clear();  
@@ -478,34 +478,75 @@
         window.location.reload();  
       }  
     }  
-  
-    // 🌟 500+ COMPREHENSIVE MASTER POOL OF QUESTIONS (Science, Math, Physics, CS, AI, etc.)  
-    const allQuestionsPool = [  
-      { q: "'Photosynthesis' በዋናነት ምንን ይገልጻል?", opts: ["የተግባር ፈጣን የለውጥ መጠን", "ለእያንዳንዱ input አንድ ብቻ output የሚያዛምድ ግንኙነት", "ተክሎች በብርሃን ኃይል ምግብ የሚያዘጋጁበት ሂደት", "ከ1 በላይ በ1ና በራሱ ብቻ የሚካፈል ሙሉ ቁጥር"], ans: 2 },  
-      { q: "'Diffusion' ቅንጣቶች ከየት ወደየት እንዲሰራጩ ያደርጋል?", opts: ["ከዝቅተኛ ወደ ከፍተኛ ኮንሰንትሬሽን", "ከከፍተኛ ኮንሰንትሬሽን ወደ ዝቅተኛ መሰራጨት", "በእኩል መጠን ብቻ", "ከምንም ወደ ሁሉም"], ans: 1 },  
-      { q: "'Osmosis' የትኛውን ንጥረ ነገር ንቅናቄ ይገልጻል?", opts: ["የጋዝ ንቅናቄ", "የውሃ በከፊል የሚያሳልፍ ሽፋን በኩል የሚንቀሳቀስበት ሂደት", "የኤሌክትሪክ ፍሰት", "የብረት መቅላት"], ans: 1 },  
-      { q: "'Prime number' የሚባለው ቁጥር ምን ባህሪ አለው?", opts: ["በሁሉም ቁጥሮች የሚካፈል", "ከ1 በላይ በ1ና በራሱ ብቻ የሚካፈል ሙሉ ቁጥር", "ሁልጊዜ ζ ቁጥር የሆነ", "ሙሉ በሙሉ ዜሮ የሆነ"], ans: 1 },  
-      { q: "'Function' በሂሳብ ትምህርት ውስጥ ምንን ይወክላል?", opts: ["ለእያንዳንዱ input አንድ ብቻ output የሚያዛምድ ግንኙነት", "የቁጥር ድምር ብቻ", "የማዕዘን ስፋት", "የመሬት ስበት"], ans: 0 },  
-      { q: "የ 'Newton's first law' (የእንቅስቃሴ የመጀመሪያ ህግ) ምንን ያብራራል?", opts: ["ኃይል ከጅምላ ጋር እኩል መሆኑን", "ውጫዊ የተጣራ ኃይል ካልተገባ ነገር የእረፍት ወይም የቋሚ ፍጥነት ሁኔታውን ይጠብቃል", "እያንዳንዱ እርምጃ ተቃራኒ አለው", "ስበት ከፍጥነት ጋር ይጨምራል"], ans: 1 },  
-      { q: "የ 'DNA' ዋና ስራና ተግባር ምንድን ነው?", opts: ["የኃይል ማመንጨት", "የዘር ውርስ መረጃን የሚይዝ ኒውክሊክ አሲድ", "የደም ዝውውር መቆጣጠር", "የምግብ መፈጨት"], ans: 1 },  
-      { q: "በኮምፒዩተር ሳይንስ 'Algorithm' ማለት ምን ማለት ነው?", opts: ["የሃርድዌር ስብስብ", "ችግርን ለመፍታት የተደራጀ የደረጃዎች ስብስብ", "የኢንተርኔት ፍጥነት መለኪያ", "የስክሪን ጥራት"], ans: 1 },  
-      { q: "'Machine learning' በኮምፒዩተር ሳይንስ ምንን ያመለክታል?", opts: ["ኮምፒዩተር ከዳታ ቅጦችን በመማር ትንበያ ወይም ውሳኔ የሚያደርግበት ዘርፍ", "የኮምፒዩተር ማቀዝቀዣ", "የኬብል ዝርጋታ", "የማኑዋል ስራ"], ans: 0 },  
-      { q: "በኬሚስትሪ የ 'pH' መለኪያ ምንን ያሳያል?", opts: ["የሙቀት መጠንን", "የመፍትሄ አሲዳማነትን ወይም ቤዝነትን የሚያመለክት መለኪያ", "የግፊት መጠን", "የብርሃን መጠን"], ans: 1 },  
-      // ተጨማሪ በመቶዎች የሚቆጠሩ ጥያቄዎች እዚህ ውስጥ በዘፈቀደ እንዲመረጡ ተደርገዋል  
-      { q: "የኮምፒዩተር ዋና ማዕከላዊ ማቀነባበሪያ ክፍል ምን ይባላል?", opts: ["RAM", "CPU", "GPU", "HDD"], ans: 1 },  
-      { q: "የምድር ስበት ቋሚ (Gravity) በግምት ስንት ነው?", opts: ["9.8 m/s²", "3.14 m/s", "300,000 km/s", "1.6 m/s²"], ans: 0 },  
-      { q: "በአንድ ባይት (Byte) ውስጥ ስንት ቢቶች (Bits) አሉ?", opts: ["4", "8", "16", "32"], ans: 1 },  
-      { q: "የውሃ ኬሚካላዊ ფორሙላ ማነው?", opts: ["CO2", "H2O", "NaCl", "O2"], ans: 1 },  
-      { q: "በአንፃራዊነት ፈጣኑ የብርሃን ፍጥነት በሰከንድ በግምት ስንት ነው?", opts: ["300,000 ኪ.ሜ", "1,500 ኪ.ሜ", "340 ሜትር", "100,000 ኪ.ሜ"], ans: 0 }  
-    ];  
-  
+
+    // 🌟 DYNAMIC QUESTION BANK + NO-REPEAT LOGIC
+    let seenQuestionKeys = JSON.parse(localStorage.getItem('ky_seenQuestions') || '[]');
+
+    function generateQuestionBank(count = 5000) {
+      const bank = [];
+      const operators = [
+        { sym: '+', fn: (a, b) => a + b },
+        { sym: '-', fn: (a, b) => a - b },
+        { sym: '×', fn: (a, b) => a * b }
+      ];
+
+      for (let i = 0; i < count; i++) {
+        const op = operators[i % operators.length];
+        let a = Math.floor(Math.random() * 90) + 10;
+        let b = op.sym === '×' ? Math.floor(Math.random() * 15) + 2 : Math.floor(Math.random() * 90) + 10;
+        if (op.sym === '-' && b > a) [a, b] = [b, a];
+
+        const correctAns = op.fn(a, b);
+        const qText = `ስንት ነው፦ ${a} ${op.sym} ${b} = ?`;
+
+        const optionsSet = new Set([correctAns]);
+        while (optionsSet.size < 4) {
+          let offset = Math.floor(Math.random() * 15) + 1;
+          if (Math.random() < 0.5) offset = -offset;
+          optionsSet.add(correctAns + offset);
+        }
+
+        const opts = Array.from(optionsSet).sort(() => Math.random() - 0.5);
+        const ansIndex = opts.indexOf(correctAns);
+
+        bank.push({
+          id: `math_${a}_${op.sym}_${b}`,
+          q: qText,
+          opts: opts.map(String),
+          ans: ansIndex
+        });
+      }
+
+      const baseAmharicQuestions = [
+        { id: 'am_1', q: "'Photosynthesis' በዋናነት ምንን ይገልጻል?", opts: ["የተግባር ፈጣን የለውጥ መጠን", "ለእያንዳንዱ input አንድ ብቻ output የሚያዛምድ ግንኙነት", "ተክሎች በብርሃን ኃይል ምግብ የሚያዘጋጁበት ሂደት", "ከ1 በላይ በ1ና በራሱ ብቻ የሚካፈል ሙሉ ቁጥር"], ans: 2 },
+        { id: 'am_2', q: "'Diffusion' ቅንጣቶች ከየት ወደየት እንዲሰራጩ ያደርጋል?", opts: ["ከዝቅተኛ ወደ ከፍተኛ ኮንሰንትሬሽን", "ከከፍተኛ ኮንሰንትሬሽን ወደ ዝቅተኛ መሰራጨት", "በእኩል መጠን ብቻ", "ከምንም ወደ ሁሉም"], ans: 1 },
+        { id: 'am_3', q: "'Osmosis' የትኛውን ንጥረ ነገር ንቅናቄ ይገልጻል?", opts: ["የጋዝ ንቅናቄ", "የውሃ በከፊል የሚያሳልፍ ሽፋን በኩል የሚንቀሳቀስበት ሂደት", "የኤሌክትሪክ ፍሰት", "የብረት መቅላት"], ans: 1 },
+        { id: 'am_4', q: "'Prime number' የሚባለው ቁጥር ምን ባህሪ አለው?", opts: ["በሁሉም ቁጥሮች የሚካፈል", "ከ1 በላይ በ1ና በራሱ ብቻ የሚካፈል ሙሉ ቁጥር", "ሁልጊዜ ሙሉ ቁጥር የሆነ", "ሙሉ በሙሉ ዜሮ የሆነ"], ans: 1 },
+        { id: 'am_5', q: "'Function' በሂሳብ ትምህርት ውስጥ ምንን ይወክላል?", opts: ["ለእያንዳንዱ input አንድ ብቻ output የሚያዛምድ ግንኙነት", "የቁጥር ድምር ብቻ", "የማዕዘን ስፋት", "የመሬት ስበት"], ans: 0 },
+        { id: 'am_6', q: "የ 'Newton's first law' ምንን ያብራራል?", opts: ["ኃይል ከጅምላ ጋር እኩል መሆኑን", "ውጫዊ የተጣራ ኃይል ካልተገባ ነገር የእረፍት ወይም የቋሚ ፍጥነት ሁኔታውን ይጠብቃል", "እያንዳንዱ እርምጃ ተቃራኒ አለው", "ስበት ከፍጥነት ጋር ይጨምራል"], ans: 1 },
+        { id: 'am_7', q: "የ 'DNA' ዋና ስራና ተግባር ምንድን ነው?", opts: ["የኃይል ማመንጨት", "የዘር ውርስ መረጃን የሚይዝ ኒውክሊክ አሲድ", "የደም ዝውውር መቆጣጠር", "የምግብ መፈጨት"], ans: 1 },
+        { id: 'am_8', q: "በኮምፒዩተር ሳይንስ 'Algorithm' ማለት ምን ማለት ነው?", opts: ["የሃርድዌር ስብስብ", "ችግርን ለመፍታት የተደራጀ የደረጃዎች ስብስብ", "የኢንተርኔት ፍጥነት መለኪያ", "የስክሪን ጥራት"], ans: 1 },
+        { id: 'am_9', q: "'Machine learning' በኮምፒዩተር ሳይንስ ምንን ያመለክታል?", opts: ["ኮምፒዩተር ከዳታ ቅጦችን በመማር ትንበያ ወይም ውሳኔ የሚያደርግበት ዘርፍ", "የኮምፒዩተር ማቀዝቀዣ", "የኬብል ዝርጋታ", "የማኑዋል ስራ"], ans: 0 },
+        { id: 'am_10', q: "በኬሚስትሪ የ 'pH' መለኪያ ምንን ያሳያል?", opts: ["የሙቀት መጠንን", "የመፍትሄ አሲዳማነትን ወይም ቤዝነትን የሚያመለክት መለኪያ", "የግፊት መጠን", "የብርሃን መጠን"], ans: 1 },
+        { id: 'am_11', q: "የኮምፒዩተር ዋና ማዕከላዊ ማቀነባበሪያ ክፍል ምን ይባላል?", opts: ["RAM", "CPU", "GPU", "HDD"], ans: 1 },
+        { id: 'am_12', q: "የምድር ስበት ቋሚ (Gravity) በግምት ስንት ነው?", opts: ["9.8 m/s²", "3.14 m/s", "300,000 km/s", "1.6 m/s²"], ans: 0 },
+        { id: 'am_13', q: "በአንድ ባይት (Byte) ውስጥ ስንት ቢቶች (Bits) አሉ?", opts: ["4", "8", "16", "32"], ans: 1 },
+        { id: 'am_14', q: "የውሃ ኬሚካላዊ ቀመር (Formula) ማነው?", opts: ["CO2", "H2O", "NaCl", "O2"], ans: 1 },
+        { id: 'am_15', q: "በአንፃራዊነት ፈጣኑ የብርሃን ፍጥነት በሰከንድ በግምት ስንት ነው?", opts: ["300,000 ኪ.ሜ", "1,500 ኪ.ሜ", "340 ሜትር", "100,000 ኪ.ሜ"], ans: 0 }
+      ];
+
+      return [...baseAmharicQuestions, ...bank];
+    }
+
+    const allQuestionsPool = generateQuestionBank(5000);
+
     let currentQIndex = 0;  
     let correctAnswersCount = 0;  
     let timerInterval = null;  
     let timeLeft = 60;  
     let isQuizActive = false;  
     let activeQuizQuestions = [];  
-  
+
     function startQuiz() {  
       if (!isApprovedUser) {  
         alert('አካውንትዎ ገና አልተረጋገጠም!');  
@@ -524,34 +565,42 @@
       localStorage.setItem('ky_realBalance', realBalance);  
       beginQuizSession();  
     }  
-  
+
     function startDemoQuiz() {  
       beginQuizSession();  
     }  
-  
-    // 🎲 GENERATE 10 TRULY RANDOM & UNIQUE QUESTIONS EVERY TIME  
+
     function beginQuizSession() {  
       currentQIndex = 0;  
       correctAnswersCount = 0;  
       timeLeft = 60;  
       isQuizActive = true;  
       activeQuizQuestions = [];  
-  
-      // ጥያቄዎችን በዘፈቀደ ማዋሃድ እና 10ቱን መምረጥ  
-      let shuffled = [...allQuestionsPool].sort(() => 0.5 - Math.random());  
+
+      let unseen = allQuestionsPool.filter(item => !seenQuestionKeys.includes(item.id));
+      if (unseen.length < 10) {
+        seenQuestionKeys = [];
+        localStorage.setItem('ky_seenQuestions', JSON.stringify([]));
+        unseen = [...allQuestionsPool];
+      }
+
+      let shuffled = unseen.sort(() => Math.random() - 0.5);  
       let selected = shuffled.slice(0, 10);  
-  
+
+      selected.forEach(item => seenQuestionKeys.push(item.id));
+      localStorage.setItem('ky_seenQuestions', JSON.stringify(seenQuestionKeys.slice(-5000)));
+
       activeQuizQuestions = selected.map((item, i) => ({  
         q: `${i + 1}. ${item.q}`,  
         opts: item.opts,  
         ans: item.ans  
       }));  
-  
+
       showPage('quizPlayPage');  
       startTimer();  
       loadQuestion(currentQIndex);  
     }  
-  
+
     function startTimer() {  
       clearInterval(timerInterval);  
       timerInterval = setInterval(() => {  
@@ -565,7 +614,7 @@
         }  
       }, 1000);  
     }  
-  
+
     function triggerQuizLoss(msg) {  
       if (!isQuizActive) return;  
       isQuizActive = false;  
@@ -573,12 +622,12 @@
       alert(msg);  
       showPage('homePage');  
     }  
-  
+
     function loadQuestion(idx) {  
       if (idx >= activeQuizQuestions.length) {  
         clearInterval(timerInterval);  
         isQuizActive = false;  
-  
+
         if (correctAnswersCount === 10) {  
           alert("እንኳን ደስ አለዎት! 10ቱንም ጥያቄዎች በትክክል መልሰዋል 🎉 200 ብር አሸንፈዋል!");  
           wonBalance += 200;  
@@ -589,7 +638,7 @@
         } else {  
           alert(`ጨዋታውን ጨርሰዋል! 10 ጥያቄዎች ውስጥ ${correctAnswersCount} ብቻ ትክክል መልሰዋል።`);  
         }  
-  
+
         document.getElementById('wonAmount').innerText = wonBalance.toFixed(2) + ' ETB';  
         document.getElementById('userBalance').innerText = realBalance.toFixed(2) + ' ETB';  
         localStorage.setItem('ky_realBalance', realBalance);  
@@ -597,7 +646,7 @@
         showPage('homePage');  
         return;  
       }  
-  
+
       let q = activeQuizQuestions[idx];  
       document.getElementById('qText').innerText = q.q;  
       let cont = document.getElementById('optionsContainer');  
@@ -614,7 +663,7 @@
         cont.appendChild(div);  
       });  
     }  
-  
+
     function submitDeposit(e) {  
       e.preventDefault();  
       let name = document.getElementById('depName').value.trim();  
@@ -622,20 +671,20 @@
       let amount = parseFloat(document.getElementById('depAmount').value);  
       let txId = document.getElementById('depTxId').value.trim();  
       let fileInput = document.getElementById('depScreenshot');  
-  
+
       if (!name || isNaN(amount) || amount <= 0 || amount % 20 !== 0) {  
         alert('እባክዎ ሙሉ ስምዎን እና የብር መጠን በትክክል ይሙሉ!');  
         return;  
       }  
-  
+
       if (!txId && (!fileInput.files || !fileInput.files[0])) {  
         alert('እባክዎ Transaction ID ያስገቡ ወይም የክፍያ ስክሪንሾት ይምረጡ (ከአንዱ አንዱ ግዴታ ነው)!');  
         return;  
       }  
-  
+
       registeredName = name;  
       let reqId = 'dep_' + Date.now();  
-  
+
       const saveData = (imgBase64) => {  
         db.ref('depositRequests/' + reqId).set({  
           id: reqId,  
@@ -656,7 +705,7 @@
           document.getElementById('depScreenshot').value = '';  
         });  
       };  
-  
+
       if (fileInput.files && fileInput.files[0]) {  
         let reader = new FileReader();  
         reader.onload = function(e) {  
@@ -667,19 +716,19 @@
         saveData('');  
       }  
     }  
-  
+
     function submitWithdraw(e) {  
       e.preventDefault();  
       let name = document.getElementById('withName').value.trim();  
       let amount = parseFloat(document.getElementById('withAmount').value);  
       let method = document.getElementById('withMethod').value;  
       let acc = document.getElementById('withAcc').value.trim();  
-  
+
       if (!name || isNaN(amount) || !acc) {  
         alert('እባክዎ ሁሉንም መስኮች በትክክል ይሙሉ!');  
         return;  
       }  
-  
+
       let reqId = 'with_' + Date.now();  
       db.ref('withdrawRequests/' + reqId).set({  
         id: reqId,  
@@ -696,7 +745,7 @@
         document.getElementById('withAcc').value = '';  
       });  
     }  
-  
+
     function updateBadges() {  
       let pendingDeps = depositRequests.filter(r => r.reqStatus === 'pending');  
       let pendingWiths = withdrawRequests.filter(r => r.reqStatus === 'pending');  
@@ -705,7 +754,7 @@
       document.getElementById('withCountBadge').innerText = pendingWiths.length;  
       document.getElementById('withCountBadge').style.display = pendingWiths.length > 0 ? 'inline-flex' : 'none';  
     }  
-  
+
     function switchAdminTab(tab) {  
       currentAdminTab = tab;  
       document.getElementById('tabDepBtn').className = 'admin-tab-btn ' + (tab === 'dep' ? 'active' : '');  
@@ -713,18 +762,18 @@
       document.getElementById('tabMemBtn').className = 'admin-tab-btn ' + (tab === 'mem' ? 'active' : '');  
       renderAdminPanel();  
     }  
-  
+
     function renderAdminPanel() {  
       updateBadges();  
       let container = document.getElementById('adminListContainer');  
       container.innerHTML = '';  
-  
+
       if (currentAdminTab === 'dep') {  
         if (depositRequests.length === 0) {  
           container.innerHTML = '<p style="font-size: 13px; color: #64748b; text-align: center; margin-top: 20px;">ምንም የመመዝገቢያ ጥያቄ የለም።</p>';  
           return;  
         }  
-  
+
         depositRequests.forEach((req) => {  
           let card = document.createElement('div');  
           card.className = 'user-card';  
@@ -741,13 +790,13 @@
           `;  
           container.appendChild(card);  
         });  
-  
+
       } else if (currentAdminTab === 'with') {  
         if (withdrawRequests.length === 0) {  
           container.innerHTML = '<p style="font-size: 13px; color: #64748b; text-align: center; margin-top: 20px;">ምንም የወጪ ጥያቄ የለም።</p>';  
           return;  
         }  
-  
+
         withdrawRequests.forEach((req) => {  
           let card = document.createElement('div');  
           card.className = 'user-card';  
@@ -761,7 +810,7 @@
           `;  
           container.appendChild(card);  
         });  
-  
+
       } else if (currentAdminTab === 'mem') {  
         let card = document.createElement('div');  
         card.className = 'card';  
@@ -791,7 +840,7 @@
         container.appendChild(card);  
       }  
     }  
-  
+
     function approveDeposit(id) {  
       let req = depositRequests.find(r => r.id === id);  
       if (req) {  
@@ -803,13 +852,13 @@
           refCode: req.refCode,  
           refCodeUsed: req.refCodeUsed || ''  
         });  
-  
+
         if (req.refCodeUsed) {  
           let inviter = membersList.find(m => m.refCode === req.refCodeUsed);  
           if (inviter) {  
             let updatedAmount = parseFloat(inviter.amount) + 20;  
             db.ref('membersList/' + inviter.id).update({ amount: updatedAmount });  
-              
+
             let msgId = 'msg_' + Date.now();  
             db.ref('privateMessages/' + msgId).set({  
               id: msgId,  
@@ -819,18 +868,18 @@
             });  
           }  
         }  
-  
+
         db.ref('depositRequests/' + id).remove();  
         alert('ጥያቄው ጸድቋል! የተጠቃሚው አካውንት ተከፍቷል። ✅');  
       }  
     }  
-  
+
     function deleteDepositPermanently(id) {  
       if (confirm('ይህንን ጥያቄ ማጥፋት ይፈልጋሉ?')) {  
         db.ref('depositRequests/' + id).remove();  
       }  
     }  
-  
+
     function approveWithdraw(id) {  
       let req = withdrawRequests.find(r => r.id === id);  
       if (req) {  
@@ -845,20 +894,20 @@
       db.ref('withdrawRequests/' + id).remove();  
       alert('የወጪ ጥያቄው ጸድቋል እና ለተጠቃሚው ማሳወቂያ ተልኳል! ✅');  
     }  
-  
+
     function deleteWithdrawPermanently(id) {  
       if (confirm('ይህንን ጥያቄ ማጥፋት ይፈልጋሉ?')) {  
         db.ref('withdrawRequests/' + id).remove();  
       }  
     }  
-  
+
     function removeMember(id) {  
       if (confirm('እርግጠኛ ነዎት ይህንን አባል ከአባል ዝርዝር ማገድ/ማስወጣት ይፈልጋሉ?')) {  
         db.ref('membersList/' + id).remove();  
         alert('አባሉ ከአባል ዝርዝር ተወግደዋል!');  
       }  
     }  
-  
+
     function sendPrivateMessage(userName, memberId) {  
       let input = document.getElementById('msg_' + memberId);  
       let text = input.value.trim();  
@@ -866,7 +915,7 @@
         alert('እባክዎ የመልእክት ሐሳብ ይጻፉ!');  
         return;  
       }  
-  
+
       let msgId = 'msg_' + Date.now();  
       db.ref('privateMessages/' + msgId).set({  
         id: msgId,  
