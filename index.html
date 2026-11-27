@@ -68,9 +68,9 @@
     <!-- HOME PAGE -->
     <div id="homePage" class="page active">
       <div class="card">
-        <h3>CerdionQuiz (የማይደጋገሙ ጥያቄዎች)</h3>
+        <h3>CerdionQuiz</h3>
         <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">
-          10 ጥያቄዎችን በ 1 ደቂቃ ውስጥ በመመለስ 200 ብር ያሸንፉ! 8 እና ከዚያ በላይ ያገኙ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።
+          10 ጥያቄዎችን በ 1 ደቂቃ ውስጥ በመመለስ 150 ብር ያሸንፉ! 8 እና ከዚያ በላይ ያገኙ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።
         </p>
         <button class="btn" style="margin-top: 15px;" onclick="startQuiz()">Quiz ጀምር</button>
       </div>
@@ -93,6 +93,22 @@
         <div id="userMessagesList" style="display: flex; flex-direction: column; gap: 8px;">
           <p style="font-size: 12px; color: #64748b; text-align: center;">ምንም አዲስ መልእክት የለም።</p>
         </div>
+      </div>
+
+      <div class="card">
+        <h3>📩 ወደ አድሚን መልእክት / ጥያቄ ይላኩ</h3>
+        <p style="font-size: 12px; color: #94a3b8; margin-top: 4px; margin-bottom: 10px;">
+          ጥያቄ፣ አስተያየት ወይም ማብራሪያ ካለዎት ለአድሚኑ በቀጥታ ይጻፉ።
+        </p>
+        <form onsubmit="sendMessageToAdmin(event)">
+          <label>ስምዎ</label>
+          <input type="text" id="toAdminSenderName" placeholder="ሙሉ ስምዎን ያስገቡ" required>
+
+          <label>መልእክትዎ</label>
+          <textarea id="toAdminMessageText" rows="3" placeholder="መልእክትዎን እዚህ ይጻፉ..." required></textarea>
+
+          <button type="submit" class="btn" style="background: #0284c7;">📤 ወደ አድሚን ላክ</button>
+        </form>
       </div>
     </div>
 
@@ -151,7 +167,7 @@
       <div id="depSubPage" class="card" style="display: none;">
         <h3>Deposit (ብር ማስገቢያ)</h3>
         <p style="font-size: 12px; color: #38bdf8; margin-top: 5px; line-height: 1.6;">
-          📲 <b>Telebirr:</b> 0985625604 (Kaleab Haile)<br>
+          📲 <b>Telebirr:</b> 0914371639 (Fantaye Kebede)<br>
           🏦 <b>CBE Bank:</b> 1000214664748 (Fantaye Kebede)
         </p>
 
@@ -235,6 +251,9 @@
         </button>
         <button class="admin-tab-btn" id="tabMemBtn" onclick="switchAdminTab('mem')">
           3. የአባል ብዛት
+        </button>
+        <button class="admin-tab-btn" id="tabInboxBtn" onclick="switchAdminTab('inbox')">
+          4. የተጠቃሚ መልእክት <span class="red-badge" id="inboxCountBadge" style="display:none;">0</span>
         </button>
       </div>
 
@@ -324,6 +343,9 @@
       if (isApprovedUser && registeredName) {
         displayNameEl.innerText = registeredName;
         ppAvatarEl.innerText = registeredName.charAt(0).toUpperCase();
+        if (!document.getElementById('toAdminSenderName').value) {
+          document.getElementById('toAdminSenderName').value = registeredName;
+        }
       } else {
         displayNameEl.innerText = "ያልተረጋገጠ (Pending)";
         ppAvatarEl.innerText = "?";
@@ -343,6 +365,7 @@
     let membersList = [];
     let withdrawRequests = [];
     let userPrivateMessages = [];
+    let adminInboxMessages = [];
 
     db.ref('depositRequests').on('value', (snapshot) => {
       const data = snapshot.val();
@@ -416,6 +439,38 @@
         }
       }
     });
+
+    db.ref('userToAdminMessages').on('value', (snapshot) => {
+      const data = snapshot.val();
+      adminInboxMessages = data ? Object.values(data).reverse() : [];
+      updateBadges();
+      if (document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'inbox') {
+        renderAdminPanel();
+      }
+    });
+
+    function sendMessageToAdmin(e) {
+      e.preventDefault();
+      let senderName = document.getElementById('toAdminSenderName').value.trim();
+      let msgText = document.getElementById('toAdminMessageText').value.trim();
+
+      if (!senderName || !msgText) {
+        alert('እባክዎ ስምዎን እና መልእክትዎን ያስገቡ!');
+        return;
+      }
+
+      let msgId = 'u2a_' + Date.now();
+      db.ref('userToAdminMessages/' + msgId).set({
+        id: msgId,
+        senderName: senderName,
+        refCode: userRefCode,
+        message: msgText,
+        date: new Date().toLocaleDateString()
+      }).then(() => {
+        alert('✅ መልእክትዎ ወደ አድሚኑ በስኬት ተልኳል!');
+        document.getElementById('toAdminMessageText').value = '';
+      });
+    }
 
     function handleSettingsClick() {
       clickCount++;
@@ -647,9 +702,9 @@
         isQuizActive = false;
 
         if (correctAnswersCount === 10) {
-          alert("እንኳን ደስ አለዎት! 10ቱንም ጥያቄዎች በትክክል መልሰዋል 🎉 200 ብር አሸንፈዋል!");
-          wonBalance += 200;
-          realBalance += 200;
+          alert("እንኳን ደስ አለዎት! 10ቱንም ጥያቄዎች በትክክል መልሰዋል 🎉 150 ብር አሸንፈዋል!");
+          wonBalance += 150;
+          realBalance += 150;
         } else if (correctAnswersCount >= 8) {
           alert(`ጥሩ ሙከራ! ${correctAnswersCount}/10 መልሰዋል 🎉 የመግቢያ ብርዎ (20 ETB) ተመልሶልዎታል!`);
           realBalance += 20;
@@ -771,6 +826,12 @@
       document.getElementById('depCountBadge').style.display = pendingDeps.length > 0 ? 'inline-flex' : 'none';
       document.getElementById('withCountBadge').innerText = pendingWiths.length;
       document.getElementById('withCountBadge').style.display = pendingWiths.length > 0 ? 'inline-flex' : 'none';
+
+      let inboxBadge = document.getElementById('inboxCountBadge');
+      if (inboxBadge) {
+        inboxBadge.innerText = adminInboxMessages.length;
+        inboxBadge.style.display = adminInboxMessages.length > 0 ? 'inline-flex' : 'none';
+      }
     }
 
     function switchAdminTab(tab) {
@@ -778,6 +839,7 @@
       document.getElementById('tabDepBtn').className = 'admin-tab-btn ' + (tab === 'dep' ? 'active' : '');
       document.getElementById('tabWithBtn').className = 'admin-tab-btn ' + (tab === 'with' ? 'active' : '');
       document.getElementById('tabMemBtn').className = 'admin-tab-btn ' + (tab === 'mem' ? 'active' : '');
+      document.getElementById('tabInboxBtn').className = 'admin-tab-btn ' + (tab === 'inbox' ? 'active' : '');
       renderAdminPanel();
     }
 
@@ -856,6 +918,58 @@
           </div>
         `;
         container.appendChild(card);
+
+      } else if (currentAdminTab === 'inbox') {
+        if (adminInboxMessages.length === 0) {
+          container.innerHTML = '<p style="font-size: 13px; color: #64748b; text-align: center; margin-top: 20px;">ከተጠቃሚዎች የተላከ መልእክት የለም።</p>';
+          return;
+        }
+
+        adminInboxMessages.forEach((msg) => {
+          let card = document.createElement('div');
+          card.className = 'user-card';
+          card.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div><b>ከ:</b> <span style="color:#38bdf8;">${msg.senderName}</span></div>
+              <div style="font-size: 11px; color: #94a3b8;">${msg.date}</div>
+            </div>
+            <div style="background: #0f172a; padding: 10px; border-radius: 8px; margin-top: 4px; font-size: 13px; color: #f8fafc;">
+              ${msg.message}
+            </div>
+            <div style="margin-top: 6px; display: flex; gap: 6px;">
+              <input type="text" id="reply_${msg.id}" placeholder="ለዚህ ተጠቃሚ መልስ ጻፍ..." style="margin: 0; font-size: 12px; padding: 6px;">
+              <button onclick="replyToUserMessage('${msg.senderName}', '${msg.id}')" style="background: #16a34a; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap;">↩️ መልስ</button>
+              <button class="btn-delete" onclick="deleteAdminInboxMessage('${msg.id}')">🗑️ አጥፋ</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+    }
+
+    function replyToUserMessage(userName, inboxMsgId) {
+      let input = document.getElementById('reply_' + inboxMsgId);
+      let replyText = input.value.trim();
+      if (!replyText) {
+        alert('እባክዎ የሚልኩትን መልስ ይጻፉ!');
+        return;
+      }
+
+      let msgId = 'msg_' + Date.now();
+      db.ref('privateMessages/' + msgId).set({
+        id: msgId,
+        userName: userName,
+        message: replyText,
+        date: new Date().toLocaleDateString()
+      }).then(() => {
+        alert(`መልሱ ለ ${userName} ተልኳል! ✅`);
+        input.value = '';
+      });
+    }
+
+    function deleteAdminInboxMessage(id) {
+      if (confirm('ይህንን መልእክት ማጥፋት ይፈልጋሉ?')) {
+        db.ref('userToAdminMessages/' + id).remove();
       }
     }
 
