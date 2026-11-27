@@ -567,81 +567,85 @@
       }
     }
 
-    // 🌟 AMHARIC + MATH QUESTIONS + NO-REPEAT LOGIC
-    let seenQuestionKeys = JSON.parse(localStorage.getItem('ky_seenQuestions') || '[]');
+    // 🌟 AMHARIC + MATH QUESTIONS (ALWAYS 10 QUESTIONS PER ROUND)
+    const amharicQuestionsPool = [
+      { id: 'am_1', q: "የኢትዮጵያ ዋና ከተማ ማናት?", opts: ["ጎንደር", "አዲስ አበባ", "ባህር ዳር", "መቀሌ"], ans: 1 },
+      { id: 'am_2', q: "በአፍሪካ ቀንድ የሚገኝ እና የአፍሪካ ህብረት መቀመጫ የሆነች ሀገር የትኛዋ ናት?", opts: ["ኬንያ", "ኢትዮጵያ", "ሱዳን", "ዩጋንዳ"], ans: 1 },
+      { id: 'am_3', q: "የዓለማችን ረጅሙ ወንዝ የትኛው ነው?", opts: ["አማዞን", "አባይ (ናይል)", "ኮንጎ", "ሚሲሲፒ"], ans: 1 },
+      { id: 'am_4', q: "በኦሎምፒክ ታሪክ የመጀመሪያውን የወርቅ ሜዳሊያ ለኢትዮጵያ ያስገኘ አትሌት ማነው?", opts: ["ኃይሌ ገብረሥላሴ", "አበበ ቢቂላ", "ቀነኒሳ በቀለ", "ሚሩጽ ይፍጠር"], ans: 1 },
+      { id: 'am_5', q: "'Photosynthesis' በዋናነት ምንን ይገልጻል?", opts: ["የተግባር ፈጣን የለውጥ መጠን", "ተክሎች በብርሃን ኃይል ምግብ የሚያዘጋጁበት ሂደት", "የውሃ ፍሰት", "የብረት መቅላት"], ans: 1 },
+      { id: 'am_6', q: "የኮምፒዩተር ዋና ማዕከላዊ ማቀነባበሪያ ክፍል ምን ይባላል?", opts: ["RAM", "CPU", "GPU", "HDD"], ans: 1 },
+      { id: 'am_7', q: "በአንድ ባይት (Byte) ውስጥ ስንት ቢቶች (Bits) አሉ?", opts: ["4", "8", "16", "32"], ans: 1 },
+      { id: 'am_8', q: "የውሃ ኬሚካላዊ ቀመር (Formula) ማነው?", opts: ["CO2", "H2O", "NaCl", "O2"], ans: 1 },
+      { id: 'am_9', q: "የብርሃን ፍጥነት በሰከንድ በግምት ስንት ነው?", opts: ["300,000 ኪ.ሜ", "1,500 ኪ.ሜ", "340 ሜትር", "100,000 ኪ.ሜ"], ans: 0 },
+      { id: 'am_10', q: "በእግር ኳስ ጨዋታ በአንድ ቡድን ውስጥ በሜዳ ላይ የሚጫወቱ ተጫዋቾች ብዛት ስንት ነው?", opts: ["9", "10", "11", "12"], ans: 2 },
+      { id: 'am_11', q: "የዓለማችን ትልቁ ውቅያኖስ የትኛው ነው?", opts: ["የህንድ ውቅያኖስ", "የአትላንቲክ ውቅያኖስ", "የፓስፊክ ውቅያኖስ", "የአርክቲክ ውቅያኖስ"], ans: 2 },
+      { id: 'am_12', q: "በአንድ ዓመት ውስጥ ስንት ወራት አሉ?", opts: ["10", "11", "12", "13"], ans: 2 },
+      { id: 'am_13', q: "የሰው ልጅ ልብ በመደበኛ ስንት ክፍሎች (Chambers) አሉት?", opts: ["2", "3", "4", "6"], ans: 2 },
+      { id: 'am_14', q: "የኢትዮጵያ ብሔራዊ ምንዛሬ ምን ይባላል?", opts: ["ዶላር", "ብር (ETB)", "ሺሊንግ", "ፓውንድ"], ans: 1 },
+      { id: 'am_15', q: "ለፀሐይ በጣም ቅርብ የሆነችው ፕላኔት የትኛዋ ናት?", opts: ["ማርስ", "ሜርኩሪ", "ቬነስ", "ሳተርን"], ans: 1 },
+      { id: 'am_16', q: "በዓለም ላይ በህዝብ ብዛት ቀዳሚ የሆነችው ሀገር የትኛዋ ናት?", opts: ["ቻይና", "ህንድ", "አሜሪካ", "ኢንዶኔዥያ"], ans: 1 },
+      { id: 'am_17', q: "የ 'DNA' ዋና ተግባር ምንድን ነው?", opts: ["የኃይል ማመንጨት", "የዘር ውርስ መረጃን መያዝ", "የደም ዝውውር", "የምግብ መፈጨት"], ans: 1 },
+      { id: 'am_18', q: "በኮምፒዩተር ሳይንስ 'Algorithm' ማለት ምን ማለት ነው?", opts: ["የሃርድዌር ስብስብ", "ችግርን ለመፍታት የተደራጀ የደረጃዎች ስብስብ", "የስክሪን ጥራት", "የባትሪ መጠን"], ans: 1 },
+      { id: 'am_19', q: "የኢትዮጵያ ከፍተኛው ተራራ የትኛው ነው?", opts: ["ቱሉ ዲምቱ", "ራስ ዳሸን", "ባቱ ተራራ", "ኤርታሌ"], ans: 1 },
+      { id: 'am_20', q: "በአንድ ደቂቃ ውስጥ ስንት ሰከንዶች አሉ?", opts: ["30", "45", "60", "100"], ans: 2 },
+      { id: 'am_21', q: "'Diffusion' ቅንጣቶች ከየት ወደየት እንዲሰራጩ ያደርጋል?", opts: ["ከዝቅተኛ ወደ ከፍተኛ", "ከከፍተኛ ኮንሰንትሬሽን ወደ ዝቅተኛ", "በእኩል መጠን ብቻ", "አይሰራጭም"], ans: 1 },
+      { id: 'am_22', q: "'Osmosis' የትኛውን ንጥረ ነገር ንቅናቄ ይገልጻል?", opts: ["የውሃ በከፊል የሚያሳልፍ ሽፋን በኩል መንቀሳቀስ", "የጋዝ ንቅናቄ", "የብረት ሙቀት", "የአፈር መሸርሸር"], ans: 0 },
+      { id: 'am_23', q: "'Prime number' የሚባለው ቁጥር ባህሪ ምንድን ነው?", opts: ["በሁሉም ቁጥሮች የሚካፈል", "ከ1 በላይ በ1ና በራሱ ብቻ የሚካፈል ሙሉ ቁጥር", "ሁልጊዜ ዜሮ የሆነ", "በ2 ብቻ የሚካፈል"], ans: 1 },
+      { id: 'am_24', q: "የ 'Newton's first law' ምንን ያብራራል?", opts: ["ኃይል ከጅምላ ጋር እኩል መሆኑን", "ውጫዊ ኃይል ካልገባ ነገር የእረፍት ወይም የቋሚ ፍጥነት ሁኔታውን ይጠብቃል", "ስበት ከፍጥነት ጋር ይጨምራል", "ሙቀት ከብርሃን ጋር"], ans: 1 },
+      { id: 'am_25', q: "በኬሚስትሪ የ 'pH' መለኪያ ምንን ያሳያል?", opts: ["የሙቀት መጠንን", "የመፍትሄ አሲዳማነት ወይም ቤዝነትን", "የግፊት መጠን", "የድምጽ ፍጥነት"], ans: 1 },
+      { id: 'am_26', q: "የምድር ስበት ቋሚ (Gravity) በግምት ስንት ነው?", opts: ["9.8 m/s²", "3.14 m/s", "300,000 km/s", "1.6 m/s²"], ans: 0 },
+      { id: 'am_27', q: "የኢትዮጵያ የሰዓት አቆጣጠር ከምዕራባውያን (GMT+3) በምን ያህል ይለያል?", opts: ["6 ሰዓት", "3 ሰዓት", "1 ሰዓት", "12 ሰዓት"], ans: 0 },
+      { id: 'am_28', q: "በአንድ ኪሎግራም ውስጥ ስንት ግራም አለ?", opts: ["100", "500", "1000", "10000"], ans: 2 },
+      { id: 'am_29', q: "የቀስተ ደመና (Rainbow) ቀለማት ብዛት ስንት ነው?", opts: ["5", "6", "7", "8"], ans: 2 },
+      { id: 'am_30', q: "የፀሐይ ብርሃን ወደ ምድር ለመድረስ በግምት ምን ያህል ጊዜ ይወስዳል?", opts: ["8 ሰከንድ", "8 ደቂቃ ገደማ", "8 ሰዓት", "8 ቀን"], ans: 1 }
+    ];
 
-    function generateQuestionBank(mathCount = 2000) {
-      const amharicQuestions = [
-        { id: 'am_1', q: "የኢትዮጵያ ዋና ከተማ ማናት?", opts: ["ጎንደር", "አዲስ አበባ", "ባህር ዳር", "መቀሌ"], ans: 1 },
-        { id: 'am_2', q: "በአፍሪካ ቀንድ የሚገኝ እና የአፍሪካ ህብረት መቀመጫ የሆነች ሀገር የትኛዋ ናት?", opts: ["ኬንያ", "ኢትዮጵያ", "ሱዳን", "ዩጋንዳ"], ans: 1 },
-        { id: 'am_3', q: "የዓለማችን ረጅሙ ወንዝ የትኛው ነው?", opts: ["አማዞን", "አባይ (ናይል)", "ኮንጎ", "ሚሲሲፒ"], ans: 1 },
-        { id: 'am_4', q: "በኦሎምፒክ ታሪክ የመጀመሪያውን የወርቅ ሜዳሊያ ለኢትዮጵያ ያስገኘ አትሌት ማነው?", opts: ["ኃይሌ ገብረሥላሴ", "አበበ ቢቂላ", "ቀነኒሳ በቀለ", "ሚሩጽ ይፍጠር"], ans: 1 },
-        { id: 'am_5', q: "'Photosynthesis' በዋናነት ምንን ይገልጻል?", opts: ["የተግባር ፈጣን የለውጥ መጠን", "ተክሎች በብርሃን ኃይል ምግብ የሚያዘጋጁበት ሂደት", "የውሃ ፍሰት", "የብረት መቅላት"], ans: 1 },
-        { id: 'am_6', q: "የኮምፒዩተር ዋና ማዕከላዊ ማቀነባበሪያ ክፍል ምን ይባላል?", opts: ["RAM", "CPU", "GPU", "HDD"], ans: 1 },
-        { id: 'am_7', q: "በአንድ ባይት (Byte) ውስጥ ስንት ቢቶች (Bits) አሉ?", opts: ["4", "8", "16", "32"], ans: 1 },
-        { id: 'am_8', q: "የውሃ ኬሚካላዊ ቀመር (Formula) ማነው?", opts: ["CO2", "H2O", "NaCl", "O2"], ans: 1 },
-        { id: 'am_9', q: "የብርሃን ፍጥነት በሰከንድ በግምት ስንት ነው?", opts: ["300,000 ኪ.ሜ", "1,500 ኪ.ሜ", "340 ሜትር", "100,000 ኪ.ሜ"], ans: 0 },
-        { id: 'am_10', q: "በእግር ኳስ ጨዋታ በአንድ ቡድን ውስጥ በሜዳ ላይ የሚጫወቱ ተጫዋቾች ብዛት ስንት ነው?", opts: ["9", "10", "11", "12"], ans: 2 },
-        { id: 'am_11', q: "የዓለማችን ትልቁ ውቅያኖስ የትኛው ነው?", opts: ["የህንድ ውቅያኖስ", "የአትላንቲክ ውቅያኖስ", "የፓስፊክ ውቅያኖስ", "የአርክቲክ ውቅያኖስ"], ans: 2 },
-        { id: 'am_12', q: "በአንድ ዓመት ውስጥ ስንት ወራት አሉ?", opts: ["10", "11", "12", "13"], ans: 2 },
-        { id: 'am_13', q: "የሰው ልጅ ልብ በመደበኛ ስንት ክፍሎች (Chambers) አሉት?", opts: ["2", "3", "4", "6"], ans: 2 },
-        { id: 'am_14', q: "የኢትዮጵያ ብሔራዊ ምንዛሬ ምን ይባላል?", opts: ["ዶላር", "ብር (ETB)", "ሺሊንግ", "ፓውንድ"], ans: 1 },
-        { id: 'am_15', q: "ለፀሐይ በጣም ቅርብ የሆነችው ፕላኔት የትኛዋ ናት?", opts: ["ማርስ", "ሜርኩሪ", "ቬነስ", "ሳተርን"], ans: 1 },
-        { id: 'am_16', q: "በዓለም ላይ በህዝብ ብዛት ቀዳሚ የሆነችው ሀገር የትኛዋ ናት?", opts: ["ቻይና", "ህንድ", "አሜሪካ", "ኢንዶኔዥያ"], ans: 1 },
-        { id: 'am_17', q: "የ 'DNA' ዋና ተግባር ምንድን ነው?", opts: ["የኃይል ማመንጨት", "የዘር ውርስ መረጃን መያዝ", "የደም ዝውውር", "የምግብ መፈጨት"], ans: 1 },
-        { id: 'am_18', q: "በኮምፒዩተር ሳይንስ 'Algorithm' ማለት ምን ማለት ነው?", opts: ["የሃርድዌር ስብስብ", "ችግርን ለመፍታት የተደራጀ የደረጃዎች ስብስብ", "የስክሪን ጥራት", "የባትሪ መጠን"], ans: 1 },
-        { id: 'am_19', q: "የኢትዮጵያ ከፍተኛው ተራራ የትኛው ነው?", opts: ["ቱሉ ዲምቱ", "ራስ ዳሸን", "ባቱ ተራራ", "ኤርታሌ"], ans: 1 },
-        { id: 'am_20', q: "በአንድ ደቂቃ ውስጥ ስንት ሰከንዶች አሉ?", opts: ["30", "45", "60", "100"], ans: 2 },
-        { id: 'am_21', q: "'Diffusion' ቅንጣቶች ከየት ወደየት እንዲሰራጩ ያደርጋል?", opts: ["ከዝቅተኛ ወደ ከፍተኛ", "ከከፍተኛ ኮንሰንትሬሽን ወደ ዝቅተኛ", "በእኩል መጠን ብቻ", "አይሰራጭም"], ans: 1 },
-        { id: 'am_22', q: "'Osmosis' የትኛውን ንጥረ ነገር ንቅናቄ ይገልጻል?", opts: ["የውሃ በከፊል የሚያሳልፍ ሽፋን በኩል መንቀሳቀስ", "የጋዝ ንቅናቄ", "የብረት ሙቀት", "የአፈር መሸርሸር"], ans: 0 },
-        { id: 'am_23', q: "'Prime number' የሚባለው ቁጥር ባህሪ ምንድን ነው?", opts: ["በሁሉም ቁጥሮች የሚካፈል", "ከ1 በላይ በ1ና በራሱ ብቻ የሚካፈል ሙሉ ቁጥር", "ሁልጊዜ ዜሮ የሆነ", "በ2 ብቻ የሚካፈል"], ans: 1 },
-        { id: 'am_24', q: "የ 'Newton's first law' ምንን ያብራራል?", opts: ["ኃይል ከጅምላ ጋር እኩል መሆኑን", "ውጫዊ ኃይል ካልገባ ነገር የእረፍት ወይም የቋሚ ፍጥነት ሁኔታውን ይጠብቃል", "ስበት ከፍጥነት ጋር ይጨምራል", "ሙቀት ከብርሃን ጋር"], ans: 1 },
-        { id: 'am_25', q: "በኬሚስትሪ የ 'pH' መለኪያ ምንን ያሳያል?", opts: ["የሙቀት መጠንን", "የመፍትሄ አሲዳማነት ወይም ቤዝነትን", "የግፊት መጠን", "የድምጽ ፍጥነት"], ans: 1 },
-        { id: 'am_26', q: "የምድር ስበት ቋሚ (Gravity) በግምት ስንት ነው?", opts: ["9.8 m/s²", "3.14 m/s", "300,000 km/s", "1.6 m/s²"], ans: 0 },
-        { id: 'am_27', q: "የኢትዮጵያ የሰዓት አቆጣጠር ከምዕራባውያን (GMT+3) በምን ያህል ይለያል?", opts: ["6 ሰዓት", "3 ሰዓት", "1 ሰዓት", "12 ሰዓት"], ans: 0 },
-        { id: 'am_28', q: "በአንድ ኪሎግራም ውስጥ ስንት ግራም አለ?", opts: ["100", "500", "1000", "10000"], ans: 2 },
-        { id: 'am_29', q: "የቀስተ ደመና (Rainbow) ቀለማት ብዛት ስንት ነው?", opts: ["5", "6", "7", "8"], ans: 2 },
-        { id: 'am_30', q: "የፀሐይ ብርሃን ወደ ምድር ለመድረስ በግምት ምን ያህል ጊዜ ይወስዳል?", opts: ["8 ሰከንድ", "8 ደቂቃ ገደማ", "8 ሰዓት", "8 ቀን"], ans: 1 }
-      ];
-
-      const mathBank = [];
+    function generateMathQuestions(count = 4) {
       const operators = [
         { sym: '+', fn: (a, b) => a + b },
         { sym: '-', fn: (a, b) => a - b },
         { sym: '×', fn: (a, b) => a * b }
       ];
+      const list = [];
+      const usedPairs = new Set();
 
-      for (let i = 0; i < mathCount; i++) {
-        const op = operators[i % operators.length];
-        let a = Math.floor(Math.random() * 90) + 10;
-        let b = op.sym === '×' ? Math.floor(Math.random() * 15) + 2 : Math.floor(Math.random() * 90) + 10;
+      while (list.length < count) {
+        const op = operators[Math.floor(Math.random() * operators.length)];
+        let a = Math.floor(Math.random() * 80) + 10;
+        let b = op.sym === '×' ? Math.floor(Math.random() * 12) + 2 : Math.floor(Math.random() * 80) + 10;
         if (op.sym === '-' && b > a) [a, b] = [b, a];
+
+        const key = `${a}${op.sym}${b}`;
+        if (usedPairs.has(key)) continue;
+        usedPairs.add(key);
 
         const correctAns = op.fn(a, b);
         const qText = `ስንት ነው፦ ${a} ${op.sym} ${b} = ?`;
 
         const optionsSet = new Set([correctAns]);
-        while (optionsSet.size < 4) {
-          let offset = Math.floor(Math.random() * 15) + 1;
+        let guard = 0;
+        while (optionsSet.size < 4 && guard < 100) {
+          guard++;
+          let offset = Math.floor(Math.random() * 12) + 1;
           if (Math.random() < 0.5) offset = -offset;
           optionsSet.add(correctAns + offset);
         }
+        while (optionsSet.size < 4) {
+          optionsSet.add(correctAns + optionsSet.size * 5);
+        }
 
-        const opts = Array.from(optionsSet).sort(() => Math.random() - 0.5);
-        const ansIndex = opts.indexOf(correctAns);
+        const opts = Array.from(optionsSet).sort(() => Math.random() - 0.5).map(String);
+        const ansIndex = opts.indexOf(String(correctAns));
 
-        mathBank.push({
-          id: `math_${a}_${op.sym}_${b}`,
+        list.push({
           q: qText,
-          opts: opts.map(String),
+          opts: opts,
           ans: ansIndex
         });
       }
-
-      return [...amharicQuestions, ...mathBank];
+      return list;
     }
-
-    const allQuestionsPool = generateQuestionBank(2000);
 
     let currentQIndex = 0;
     let correctAnswersCount = 0;
@@ -677,26 +681,12 @@
       correctAnswersCount = 0;
       timeLeft = 60;
       isQuizActive = true;
-      activeQuizQuestions = [];
 
-      let unseen = allQuestionsPool.filter(item => !seenQuestionKeys.includes(item.id));
-      if (unseen.length < 10) {
-        seenQuestionKeys = [];
-        localStorage.setItem('ky_seenQuestions', JSON.stringify([]));
-        unseen = [...allQuestionsPool];
-      }
+      const pickedAmharic = [...amharicQuestionsPool].sort(() => Math.random() - 0.5).slice(0, 6);
+      const pickedMath = generateMathQuestions(4);
+      const combined = [...pickedAmharic, ...pickedMath].sort(() => Math.random() - 0.5).slice(0, 10);
 
-      const amharicUnseen = unseen.filter(q => q.id.startsWith('am_')).sort(() => Math.random() - 0.5);
-      const mathUnseen = unseen.filter(q => q.id.startsWith('math_')).sort(() => Math.random() - 0.5);
-
-      const pickedAmharic = amharicUnseen.slice(0, 6);
-      const pickedMath = mathUnseen.slice(0, 4);
-      const selected = [...pickedAmharic, ...pickedMath].sort(() => Math.random() - 0.5);
-
-      selected.forEach(item => seenQuestionKeys.push(item.id));
-      localStorage.setItem('ky_seenQuestions', JSON.stringify(seenQuestionKeys.slice(-2500)));
-
-      activeQuizQuestions = selected.map((item, i) => ({
+      activeQuizQuestions = combined.map((item, i) => ({
         q: `${i + 1}. ${item.q}`,
         opts: item.opts,
         ans: item.ans
@@ -730,19 +720,21 @@
     }
 
     function loadQuestion(idx) {
-      if (idx >= activeQuizQuestions.length) {
+      const totalQ = activeQuizQuestions.length;
+
+      if (idx >= totalQ) {
         clearInterval(timerInterval);
         isQuizActive = false;
 
-        if (correctAnswersCount === 10) {
-          alert("እንኳን ደስ አለዎት! 10ቱንም ጥያቄዎች በትክክል መልሰዋል 🎉 150 ብር አሸንፈዋል!");
+        if (correctAnswersCount === totalQ) {
+          alert(`እንኳን ደስ አለዎት! ${totalQ}ቱንም ጥያቄዎች በትክክል መልሰዋል 🎉 150 ብር አሸንፈዋል!`);
           wonBalance += 150;
           realBalance += 150;
         } else if (correctAnswersCount >= 8 && correctAnswersCount <= 9) {
-          alert(`ጥሩ ሙከራ! ${correctAnswersCount}/10 መልሰዋል 🎉 የመግቢያ ብርዎ (20 ETB) ተመልሶልዎታል!`);
+          alert(`ጥሩ ሙከራ! ${correctAnswersCount}/${totalQ} መልሰዋል 🎉 የመግቢያ ብርዎ (20 ETB) ተመልሶልዎታል!`);
           realBalance += 20;
         } else {
-          alert(`ጨዋታውን ጨርሰዋል! 10 ጥያቄዎች ውስጥ ${correctAnswersCount} ብቻ ትክክል መልሰዋል።`);
+          alert(`ጨዋታውን ጨርሰዋል! ${totalQ} ጥያቄዎች ውስጥ ${correctAnswersCount} ብቻ ትክክል መልሰዋል።`);
         }
 
         syncBalanceToFirebase();
