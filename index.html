@@ -56,7 +56,6 @@
     .user-card { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid #334155; display: flex; flex-direction: column; gap: 6px; }
     .user-avatar { width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #6366f1); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #ffffff; border: 2px solid #38bdf8; }
     .notice-box { background: #3f3f46; border-left: 4px solid #f59e0b; padding: 10px; border-radius: 6px; margin: 10px 0; font-size: 12px; color: #fef08a; }
-    .extreme-tag { display: inline-block; background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: bold; margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -69,12 +68,11 @@
     <!-- HOME PAGE -->
     <div id="homePage" class="page active">
       <div class="card">
-        <span class="extreme-tag">🔥 EXTREME HARD MODE (500 UNIQUE Qs)</span>
         <h3>CerdionQuiz</h3>
         <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">
-          10 እጅግ በጣም ከባድ (Extreme Hard) ጥያቄዎችን በ 50 ሰከንድ ውስጥ በመመለስ 150 ብር ያሸንፉ! ከ 8-9 ጥያቄ የመለሱ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።
+          10 ጥያቄዎችን በ 50 ሰከንድ ውስጥ በመመለስ 150 ብር ያሸንፉ! ከ 8-9 ጥያቄ የመለሱ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።
         </p>
-        <button class="btn" style="margin-top: 15px;" onclick="startQuiz()">Extreme Quiz ጀምር</button>
+        <button class="btn" style="margin-top: 15px;" onclick="startQuiz()">Quiz ጀምር</button>
       </div>
     </div>
 
@@ -246,7 +244,6 @@
     <div id="quizPlayPage" class="page">
       <div class="card">
         <div class="timer-box" id="timerDisplay">ቀሪ ሰዓት: 00:50</div>
-        <span class="extreme-tag">🔥 EXTREME HARD</span>
         <h3 id="qCategory">CerdionQuiz ጥያቄዎች</h3>
         <p id="qText" style="font-size: 16px; margin: 15px 0; color: #f8fafc;">ጥያቄ እዚህ ይመጣል...</p>
         <div id="optionsContainer"></div>
@@ -539,7 +536,7 @@
       }
     }
 
-    // 🔥 100 UNIQUE EXTREME HARD QUESTIONS PER CATEGORY (500 UNIQUE TOTAL)
+    // 100 UNIQUE QUESTIONS PER CATEGORY (500 UNIQUE TOTAL)
     let seenQuestionKeys = JSON.parse(localStorage.getItem('ky_seenQuestions') || '[]');
 
     function buildUnique100(prefix, label, concepts, stems) {
@@ -591,7 +588,7 @@
       "ከጥልቅ የቋንቋ ጥናት አንጻር '{C}' በጽሑፍ ውስጥ ያለው ሚና ምንድን ነው?",
       "'{C}' በስነ-ጽሑፍ ወይም በሰዋሰው ትንተና በምን መልኩ ይለያል?"
     ];
-    const amharicPool = buildUnique100('am', 'አማርኛ (Extreme 100)', amharicConcepts, amharicStems);
+    const amharicPool = buildUnique100('am', 'አማርኛ (100)', amharicConcepts, amharicStems);
 
     const historyConcepts = [
       { name: "Peace of Westphalia (1648)", correct: "የብሔራዊ ሉዓላዊነት እና በውስጥ ጉዳይ አለመግባባት መርህን አጠናከረ", d1: "የጠፈር ጉዞ ህግን መሠረተ", d2: "የዲጂታል ሳንቲም ህግን አወጣ", d3: "የአንታርክቲካ ባህርን ደፈነ" },
@@ -622,7 +619,7 @@
       "በታሪክ ሂደት ውስጥ '{C}' ያስከተለው መሠረታዊ ለውጥ ምንድን ነው?",
       "ስለ '{C}' የታሪክ ጠቀሜታ በትክክል የሚያብራራው አማራጭ የትኛው ነው?"
     ];
-    const historyPool = buildUnique100('hi', 'ታሪክ (Extreme 100)', historyConcepts, historyStems);
+    const historyPool = buildUnique100('hi', 'ታሪክ (100)', historyConcepts, historyStems);
 
     const sportsConcepts = [
       { name: "Indirect Free Kick", correct: "ሌላ ተጫዋች ሳይነካ በቀጥታ ግብ ቢገባ Goal kick ይሰጣል", d1: "በቀጥታ ግብ ቢገባ ሁልጊዜ ጎል ይቆጠራል", d2: "Penalty kick ይሰጣል", d3: "ቀይ ካርድ ይሰጣል" },
@@ -653,7 +650,7 @@
       "ዳኞችና አትሌቶች '{C}'ን በተመለከተ ማወቅ ያለባቸው ዋና መርህ ምንድን ነው?",
       "ስለ '{C}' የስፖርት ህግ በትክክል የሚያመለክተው አማራጭ የትኛው ነው?"
     ];
-    const sportsPool = buildUnique100('sp', 'ስፖርት (Extreme 100)', sportsConcepts, sportsStems);
+    const sportsPool = buildUnique100('sp', 'ስፖርት (100)', sportsConcepts, sportsStems);
 
     const philosophyConcepts = [
       { name: "Categorical Imperative", correct: "ያለ ምንም ቅድመ-ሁኔታ ወይም የግል ግብ ሁልጊዜ ግዴታ የሆነ ሥነ-ምግባራዊ መርህ ነው", d1: "በዕድል ላይ ብቻ የተመሠረተ ነው", d2: "የህግ ድንጋጌ ብቻ ነው", d3: "ምንም ግዴታ አያመለክትም" },
@@ -684,7 +681,7 @@
       "በEpistemology፣ Ethics ወይም Logic ውስጥ '{C}' ያለው ዋና ትርጉም ምንድን ነው?",
       "ስለ '{C}' የፍልስፍና ጽንሰ-ሀሳብ በትክክል የሚያብራራው አማራጭ የትኛው ነው?"
     ];
-    const philosophyPool = buildUnique100('ph', 'ፍልስፍና (Extreme 100)', philosophyConcepts, philosophyStems);
+    const philosophyPool = buildUnique100('ph', 'ፍልስፍና (100)', philosophyConcepts, philosophyStems);
 
     const scienceConcepts = [
       { name: "Heisenberg Uncertainty Principle", correct: "Position እና Momentumን በአንድ ጊዜ በፍጹም ትክክል መለካት አለመቻልን ያሳያል", d1: "Mass እና Colorን ብቻ ያወዳድራል", d2: "Temperature እና Volumeን ብቻ ይለካል", d3: "Voltage እና Frequencyን ብቻ ይለካል" },
@@ -715,9 +712,9 @@
       "በፊዚክስ፣ ባዮሎጂ ወይም ኮምፒውተር ሳይንስ ውስጥ '{C}' ያለው ሚና ምንድን ነው?",
       "ስለ '{C}' የሳይንሳዊ መርህ በትክክል የሚያመለክተው አማራጭ የትኛው ነው?"
     ];
-    const sciencePool = buildUnique100('sc', 'ሳይንሳዊ (Extreme 100)', scienceConcepts, scienceStems);
+    const sciencePool = buildUnique100('sc', 'ሳይንሳዊ (100)', scienceConcepts, scienceStems);
 
-    // 🔥 UNLIMITED EXTREME MATHS GENERATOR
+    // UNLIMITED MATHS GENERATOR
     function generateUnlimitedMathQuestion(excludedKeys = new Set()) {
       let guard = 0;
       while (guard < 500) {
@@ -734,13 +731,13 @@
           const d = Math.floor(Math.random() * 10) + 3;
           const e = Math.floor(Math.random() * 50) + 10;
           correctAns = (a * b) - (c * d) + e;
-          qId = `m_ex_calc_${a}_${b}_${c}_${d}_${e}_${Math.random()}`;
+          qId = `m_calc_${a}_${b}_${c}_${d}_${e}_${Math.random()}`;
           qText = `ስሌቱን በትክክል አስሉ፦ (${a} × ${b}) - (${c} × ${d}) + ${e} = ?`;
         } else if (type === 1) {
           const decVal = Math.floor(Math.random() * 26) + 13;
           const binStr = decVal.toString(2);
           correctAns = decVal;
-          qId = `m_ex_bin_${binStr}_${Math.random()}`;
+          qId = `m_bin_${binStr}_${Math.random()}`;
           qText = `በBinary (Base-2) የተጻፈውን '${binStr}₂' ወደ Decimal (Base-10) ስትቀይሩት ስንት ይሆናል?`;
         } else if (type === 2) {
           const x = Math.floor(Math.random() * 8) + 4;
@@ -748,7 +745,7 @@
           const b = Math.floor(Math.random() * 9) + 3;
           const c = Math.floor(Math.random() * 20) + 5;
           correctAns = a * (x * x) - (b * x) + c;
-          qId = `m_ex_alg_${a}_${b}_${c}_${x}_${Math.random()}`;
+          qId = `m_alg_${a}_${b}_${c}_${x}_${Math.random()}`;
           qText = `x = ${x} ቢሆን፣ የ '${a}x² - ${b}x + ${c}' ዋጋ ስንት ነው?`;
         } else if (type === 3) {
           const m = 2;
@@ -759,14 +756,14 @@
           const n3 = n2 * m + k;
           const n4 = n3 * m + k;
           correctAns = n4 * m + k;
-          qId = `m_ex_seq_${start}_${m}_${k}_${Math.random()}`;
+          qId = `m_seq_${start}_${m}_${k}_${Math.random()}`;
           qText = `የቅደም ተከተሉን ህግ በመለየት ቀጣዩን ቁጥር አግኙ፦ ${n1}, ${n2}, ${n3}, ${n4}, ?`;
         } else {
           const modDiv = Math.floor(Math.random() * 9) + 7;
           const a = Math.floor(Math.random() * 25) + 15;
           const b = Math.floor(Math.random() * 19) + 11;
           correctAns = (a * b) % modDiv;
-          qId = `m_ex_mod_${a}_${b}_${modDiv}_${Math.random()}`;
+          qId = `m_mod_${a}_${b}_${modDiv}_${Math.random()}`;
           qText = `(${a} × ${b}) ለ ${modDiv} ሲካፈል የሚቀረው ቀሪ (Remainder / mod ${modDiv}) ስንት ነው?`;
         }
 
@@ -791,7 +788,7 @@
 
         return {
           id: qId,
-          cat: 'ሂሳብ & ሎጂክ (Extreme)',
+          cat: 'ሂሳብ & ሎጂክ',
           q: qText,
           opts: opts,
           ans: ansIndex
@@ -914,7 +911,7 @@
         isQuizActive = false;
 
         if (correctAnswersCount === totalQ) {
-          alert(`እንኳን ደስ አለዎት! ${totalQ}ቱንም Extreme ጥያቄዎች በትክክል መልሰዋል 🎉 150 ብር አሸንፈዋል!`);
+          alert(`እንኳን ደስ አለዎት! ${totalQ}ቱንም ጥያቄዎች በትክክል መልሰዋል 🎉 150 ብር አሸንፈዋል!`);
           wonBalance += 150;
           realBalance += 150;
         } else if (correctAnswersCount >= 8 && correctAnswersCount <= 9) {
