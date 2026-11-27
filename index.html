@@ -1,164 +1,950 @@
-// 🌟 RICH AMHARIC QUESTION BANK + MATH + NO-REPEAT LOGIC
-let seenQuestionKeys = JSON.parse(localStorage.getItem('ky_seenQuestions') || '[]');
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CerdionQuiz (K Y)</title>
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #0f172a; color: #f8fafc; padding-bottom: 90px; }
+    header { background: linear-gradient(135deg, #1e1b4b, #312e81); padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #6366f1; }
+    .logo { font-size: 22px; font-weight: bold; color: #38bdf8; }
+    .logo span { background: #6366f1; color: white; padding: 2px 8px; border-radius: 6px; font-size: 15px; margin-left: 5px; }
+    .settings-icon { font-size: 20px; cursor: pointer; user-select: none; padding: 5px; }
 
-function generateQuestionBank(mathCount = 2000) {
-  const amharicQuestions = [
-    { id: 'am_1', q: "የኢትዮጵያ ዋና ከተማ ማናት?", opts: ["ጎንደር", "አዲስ አበባ", "ባህር ዳር", "መቀሌ"], ans: 1 },
-    { id: 'am_2', q: "በአፍሪካ ቀንድ የሚገኝ እና የአፍሪካ ህብረት መቀመጫ የሆነች ሀገር የትኛዋ ናት?", opts: ["ኬንያ", "ኢትዮጵያ", "ሱዳን", "ዩጋንዳ"], ans: 1 },
-    { id: 'am_3', q: "የዓለማችን ረጅሙ ወንዝ የትኛው ነው?", opts: ["አማዞን", "አባይ (ናይል)", "ኮንጎ", "ሚሲሲፒ"], ans: 1 },
-    { id: 'am_4', q: "በኦሎምፒክ ታሪክ የመጀመሪያውን የወርቅ ሜዳሊያ ለኢትዮጵያ ያስገኘ አትሌት ማነው?", opts: ["ኃይሌ ገብረሥላሴ", "አበበ ቢቂላ", "ቀነኒሳ በቀለ", "ሚሩጽ ይፍጠር"], ans: 1 },
-    { id: 'am_5', q: "'Photosynthesis' በዋናነት ምንን ይገልጻል?", opts: ["የተግባር ፈጣን የለውጥ መጠን", "ተክሎች በብርሃን ኃይል ምግብ የሚያዘጋጁበት ሂደት", "የውሃ ፍሰት", "የብረት መቅላት"], ans: 1 },
-    { id: 'am_6', q: "የኮምፒዩተር ዋና ማዕከላዊ ማቀነባበሪያ ክፍል ምን ይባላል?", opts: ["RAM", "CPU", "GPU", "HDD"], ans: 1 },
-    { id: 'am_7', q: "በአንድ ባይት (Byte) ውስጥ ስንት ቢቶች (Bits) አሉ?", opts: ["4", "8", "16", "32"], ans: 1 },
-    { id: 'am_8', q: "የውሃ ኬሚካላዊ ቀመር (Formula) ማነው?", opts: ["CO2", "H2O", "NaCl", "O2"], ans: 1 },
-    { id: 'am_9', q: "የብርሃን ፍጥነት በሰከንድ በግምት ስንት ነው?", opts: ["300,000 ኪ.ሜ", "1,500 ኪ.ሜ", "340 ሜትር", "100,000 ኪ.ሜ"], ans: 0 },
-    { id: 'am_10', q: "በእግር ኳስ ጨዋታ በአንድ ቡድን ውስጥ በሜዳ ላይ የሚጫወቱ ተጫዋቾች ብዛት ስንት ነው?", opts: ["9", "10", "11", "12"], ans: 2 },
-    { id: 'am_11', q: "የዓለማችን ትልቁ ውቅያኖስ የትኛው ነው?", opts: ["የህንድ ውቅያኖስ", "የአትላንቲክ ውቅያኖስ", "የፓስፊክ ውቅያኖስ", "የአርክቲክ ውቅያኖስ"], ans: 2 },
-    { id: 'am_12', q: "በአንድ ዓመት ውስጥ ስንት ወራት አሉ?", opts: ["10", "11", "12", "13"], ans: 2 },
-    { id: 'am_13', q: "የሰው ልጅ ልብ በመደበኛ ስንት ክፍሎች (Chambers) አሉት?", opts: ["2", "3", "4", "6"], ans: 2 },
-    { id: 'am_14', q: "የኢትዮጵያ ብሔራዊ ምንዛሬ ምን ይባላል?", opts: ["ዶላር", "ብር (ETB)", "ሺሊንግ", "ፓውንድ"], ans: 1 },
-    { id: 'am_15', q: "ለፀሐይ በጣም ቅርብ የሆነችው ፕላኔት የትኛዋ ናት?", opts: ["ማርስ", "ሜርኩሪ", "ቬነስ", "ሳተርን"], ans: 1 },
-    { id: 'am_16', q: "በዓለም ላይ በህዝብ ብዛት ቀዳሚ የሆነችው ሀገር የትኛዋ ናት?", opts: ["ቻይና", "ህንድ", "አሜሪካ", "ኢንዶኔዥያ"], ans: 1 },
-    { id: 'am_17', q: "የ 'DNA' ዋና ተግባር ምንድን ነው?", opts: ["የኃይል ማመንጨት", "የዘር ውርስ መረጃን መያዝ", "የደም ዝውውር", "የምግብ መፈጨት"], ans: 1 },
-    { id: 'am_18', q: "በኮምፒዩተር ሳይንስ 'Algorithm' ማለት ምን ማለት ነው?", opts: ["የሃርድዌር ስብስብ", "ችግርን ለመፍታት የተደራጀ የደረጃዎች ስብስብ", "የስክሪን ጥራት", "የባትሪ መጠን"], ans: 1 },
-    { id: 'am_19', q: "የኢትዮጵያ ከፍተኛው ተራራ የትኛው ነው?", opts: ["ቱሉ ዲምቱ", "ራስ ዳሸን", "ባቱ ተራራ", "ኤርታሌ"], ans: 1 },
-    { id: 'am_20', q: "በአንድ ደቂቃ ውስጥ ስንት ሰከንዶች አሉ?", opts: ["30", "45", "60", "100"], ans: 2 },
-    { id: 'am_21', q: "'Diffusion' ቅንጣቶች ከየት ወደየት እንዲሰራጩ ያደርጋል?", opts: ["ከዝቅተኛ ወደ ከፍተኛ", "ከከፍተኛ ኮንሰንትሬሽን ወደ ዝቅተኛ", "በእኩል መጠን ብቻ", "አይሰራጭም"], ans: 1 },
-    { id: 'am_22', q: "'Osmosis' የትኛውን ንጥረ ነገር ንቅናቄ ይገልጻል?", opts: ["የውሃ በከፊል የሚያሳልፍ ሽፋን በኩል መንቀሳቀስ", "የጋዝ ንቅናቄ", "የብረት ሙቀት", "የአፈር መሸርሸር"], ans: 0 },
-    { id: 'am_23', q: "'Prime number' የሚባለው ቁጥር ባህሪ ምንድን ነው?", opts: ["በሁሉም ቁጥሮች የሚካፈል", "ከ1 በላይ በ1ና በራሱ ብቻ የሚካፈል ሙሉ ቁጥር", "ሁልጊዜ ዜሮ የሆነ", "በ2 ብቻ የሚካፈል"], ans: 1 },
-    { id: 'am_24', q: "የ 'Newton's first law' ምንን ያብራራል?", opts: ["ኃይል ከጅምላ ጋር እኩል መሆኑን", "ውጫዊ ኃይል ካልገባ ነገር የእረፍት ወይም የቋሚ ፍጥነት ሁኔታውን ይጠብቃል", "ስበት ከፍጥነት ጋር ይጨምራል", "ሙቀት ከብርሃን ጋር"], ans: 1 },
-    { id: 'am_25', q: "በኬሚስትሪ የ 'pH' መለኪያ ምንን ያሳያል?", opts: ["የሙቀት መጠንን", "የመፍትሄ አሲዳማነት ወይም ቤዝነትን", "የግፊት መጠን", "የድምጽ ፍጥነት"], ans: 1 },
-    { id: 'am_26', q: "የምድር ስበት ቋሚ (Gravity) በግምት ስንት ነው?", opts: ["9.8 m/s²", "3.14 m/s", "300,000 km/s", "1.6 m/s²"], ans: 0 },
-    { id: 'am_27', q: "የኢትዮጵያ የሰዓት አቆጣጠር ከምዕራባውያን (GMT+3) በምን ያህል ይለያል?", opts: ["6 ሰዓት", "3 ሰዓት", "1 ሰዓት", "12 ሰዓት"], ans: 0 },
-    { id: 'am_28', q: "በአንድ ኪሎግራም ውስጥ ስንት ግራም አለ?", opts: ["100", "500", "1000", "10000"], ans: 2 },
-    { id: 'am_29', q: "የቀስተ ደመና (Rainbow) ቀለማት ብዛት ስንት ነው?", opts: ["5", "6", "7", "8"], ans: 2 },
-    { id: 'am_30', q: "የፀሐይ ብርሃን ወደ ምድር ለመድረስ በግምት ምን ያህል ጊዜ ይወስዳል?", opts: ["8 ሰከንድ", "8 ደቂቃ ገደማ", "8 ሰዓት", "8 ቀን"], ans: 1 }
-  ];
+    .container { padding: 15px; max-width: 500px; margin: 0 auto; }
+    .card { background: #1e293b; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #334155; }
 
-  const mathBank = [];
-  const operators = [
-    { sym: '+', fn: (a, b) => a + b },
-    { sym: '-', fn: (a, b) => a - b },
-    { sym: '×', fn: (a, b) => a * b }
-  ];
+    .balance-title { font-size: 14px; color: #94a3b8; }
+    .balance-amount { font-size: 28px; font-weight: bold; color: #4ade80; margin: 5px 0; }
 
-  for (let i = 0; i < mathCount; i++) {
-    const op = operators[i % operators.length];
-    let a = Math.floor(Math.random() * 90) + 10;
-    let b = op.sym === '×' ? Math.floor(Math.random() * 15) + 2 : Math.floor(Math.random() * 90) + 10;
-    if (op.sym === '-' && b > a) [a, b] = [b, a];
+    .btn { width: 100%; padding: 12px; background: #6366f1; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; text-align: center; text-decoration: none; display: block; }
+    .btn:hover { background: #4f46e5; }
+    .btn-approve { background: #16a34a; margin-top: 5px; flex: 1; }
+    .btn-delete { background: #dc2626; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold; }
 
-    const correctAns = op.fn(a, b);
-    const qText = `ስንት ነው፦ ${a} ${op.sym} ${b} = ?`;
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .stat-box { background: #0f172a; padding: 10px; border-radius: 8px; text-align: center; }
+    .stat-val { font-size: 18px; font-weight: bold; color: #38bdf8; }
+    .stat-lbl { font-size: 12px; color: #94a3b8; }
 
-    const optionsSet = new Set([correctAns]);
-    while (optionsSet.size < 4) {
-      let offset = Math.floor(Math.random() * 15) + 1;
-      if (Math.random() < 0.5) offset = -offset;
-      optionsSet.add(correctAns + offset);
+    input, select, textarea { width: 100%; padding: 10px; margin-top: 6px; margin-bottom: 10px; background: #0f172a; border: 1px solid #334155; color: white; border-radius: 6px; }
+    label { font-size: 13px; color: #cbd5e1; }
+
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; display: flex; justify-content: space-around; padding: 10px 5px; border-top: 1px solid #334155; z-index: 100; }
+    .nav-item { color: #94a3b8; text-decoration: none; font-size: 11px; text-align: center; cursor: pointer; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; }
+    .nav-item.active { color: #38bdf8; font-weight: bold; }
+
+    .nav-badge { position: absolute; top: 2px; right: 22%; background: #ef4444; color: white; border-radius: 50%; padding: 1px 5px; font-size: 9px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .quiz-option { background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 8px; margin-top: 8px; cursor: pointer; font-size: 14px; }
+    .quiz-option:hover { border-color: #38bdf8; background: #1e293b; }
+    .timer-box { font-size: 16px; font-weight: bold; color: #f59e0b; margin-bottom: 10px; text-align: right; }
+
+    .admin-tabs { display: flex; gap: 6px; margin-bottom: 15px; flex-wrap: wrap; }
+    .admin-tab-btn { flex: 1; min-width: 110px; padding: 8px 5px; background: #334155; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; font-size: 11px; position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+    .admin-tab-btn.active { background: #6366f1; }
+
+    .red-badge { background: #ef4444; color: white; border-radius: 50%; padding: 2px 5px; font-size: 10px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; }
+
+    .user-card { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid #334155; display: flex; flex-direction: column; gap: 6px; }
+    .user-avatar { width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #6366f1); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #ffffff; border: 2px solid #38bdf8; }
+    .notice-box { background: #3f3f46; border-left: 4px solid #f59e0b; padding: 10px; border-radius: 6px; margin: 10px 0; font-size: 12px; color: #fef08a; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">CerdionQuiz <span>K Y</span></div>
+    <div class="settings-icon" onclick="handleSettingsClick()">⚙️</div>
+  </header>
+
+  <div class="container">
+    <!-- HOME PAGE -->
+    <div id="homePage" class="page active">
+      <div class="card">
+        <h3>CerdionQuiz (የማይደጋገሙ ጥያቄዎች)</h3>
+        <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">
+          10 ጥያቄዎችን በ 1 ደቂቃ ውስጥ በመመለስ 200 ብር ያሸንፉ! 8 እና ከዚያ በላይ ያገኙ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።
+        </p>
+        <button class="btn" style="margin-top: 15px;" onclick="startQuiz()">Quiz ጀምር</button>
+      </div>
+    </div>
+
+    <!-- DEMO QUIZ -->
+    <div id="demoQuizPage" class="page">
+      <div class="card">
+        <h3>የመለማመጃ ኳይዝ (Demo Questions)</h3>
+        <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">10 ጥያቄዎችን በ 1 ደቂቃ ውስጥ መለማመድ ይችላሉ!</p>
+        <button class="btn" style="background: #d97706; margin-top: 15px;" onclick="startDemoQuiz()">የመለማመጃ ጥያቄ ጀምር</button>
+      </div>
+    </div>
+
+    <!-- MESSAGES PAGE -->
+    <div id="messagesPage" class="page">
+      <div class="card">
+        <h3>የግል መልእክቶች እና ማሳወቂያዎች</h3>
+        <p style="font-size: 12px; color: #94a3b8; margin-bottom: 10px;">ከአድሚን የተላኩ መልእክቶች፦</p>
+        <div id="userMessagesList" style="display: flex; flex-direction: column; gap: 8px;">
+          <p style="font-size: 12px; color: #64748b; text-align: center;">ምንም አዲስ መልእክት የለም።</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO ACCOUNT PAGE -->
+    <div id="demoAccountPage" class="page">
+      <div class="card">
+        <div class="balance-title">የመለማመጃ (Demo) ቀሪ ሂሳብ</div>
+        <div class="balance-amount" id="demoBalanceDisplay">500.00 ETB</div>
+      </div>
+      <div class="card">
+        <h3>የመለማመጃ ኳይዝ</h3>
+        <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">ያለ ክፍያ በ 1 ደቂቃ ውስጥ መለማመድ ይችላሉ!</p>
+        <button class="btn" style="background: #d97706; margin-top: 10px;" onclick="switchNavTab('demoQuizPage', document.getElementById('navDemo'))">Demo ኳይዝ ጀምር</button>
+      </div>
+    </div>
+
+    <!-- REAL ACCOUNT PAGE -->
+    <div id="realAccountPage" class="page">
+      <div class="card" style="background: linear-gradient(135deg, #1e1b4b, #1e293b); border: 1px solid #6366f1;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div class="user-avatar" id="userPPAvatar">?</div>
+          <div style="flex: 1;">
+            <div style="font-size: 11px; color: #94a3b8;">የተጠቃሚ ስም (Profile)</div>
+            <div id="displayProfileName" style="font-size: 18px; font-weight: bold; color: #38bdf8; margin-top: 2px;">ያልተረጋገጠ (Pending)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="balance-title">የእውነተኛ አካውንት ቀሪ ሂሳብ</div>
+        <div class="balance-amount" id="userBalance">0.00 ETB</div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="wonAmount">0.00 ETB</div>
+            <div class="stat-lbl">Won (ያሸነፉት)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="refCount">0</div>
+            <div class="stat-lbl">Invited (የጋበዟቸው)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Deposit / Withdraw / Referral</h3>
+        <p style="font-size: 12px; color: #94a3b8; margin-top: 5px;">የእውነተኛ አካውንት አገልግሎቶች</p>
+        <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+          <button class="btn" style="font-size: 11px; padding: 8px; flex: 1;" onclick="showSubPage('depSubPage')">Deposit (ብር ማስገቢያ)</button>
+          <button class="btn" style="font-size: 11px; padding: 8px; background: #0284c7; flex: 1;" onclick="showSubPage('withSubPage')">Withdraw (ብር ማውጫ)</button>
+          <button class="btn" style="font-size: 11px; padding: 8px; background: #8b5cf6; flex: 1;" onclick="showSubPage('refSubPage')">Invite / Referral</button>
+        </div>
+      </div>
+
+      <!-- DEPOSIT SUB-PAGE -->
+      <div id="depSubPage" class="card" style="display: none;">
+        <h3>Deposit (ብር ማስገቢያ)</h3>
+        <p style="font-size: 12px; color: #38bdf8; margin-top: 5px; line-height: 1.6;">
+          📲 <b>Telebirr:</b> 0985625604 (Kaleab Haile)<br>
+          🏦 <b>CBE Bank:</b> 1000214664748 (Fantaye Kebede)
+        </p>
+
+        <div class="notice-box">
+          ⚠️ <b>ማስታወሻ፦</b> የሚገቡት ገንዘቦች <b>በ 20 እጥፍ</b> (ለምሳሌ፦ 20፣ 40፣ 60...) ብቻ መሆን አለባቸው።
+        </div>
+
+        <form style="margin-top: 10px;" onsubmit="submitDeposit(event)">
+          <label>ሙሉ ስምዎ</label>
+          <input type="text" id="depName" placeholder="ሙሉ ስም ያስገቡ" required>
+
+          <label>የክፍያ ዘዴ</label>
+          <select id="depMethod">
+            <option>Telebirr</option>
+            <option>CBE Bank</option>
+          </select>
+
+          <label>የክፍያ መጠን (ETB - በ 20 እጥፍ ብቻ)</label>
+          <input type="number" id="depAmount" step="20" min="20" placeholder="20, 40, 60, 80..." required>
+
+          <label>Transaction ID ወይም Screenshot (አንዱን ብቻ መሙላት በቂ ነው)</label>
+          <input type="text" id="depTxId" placeholder="Transaction ID (አማራጭ)">
+
+          <label style="font-size: 11px; color: #94a3b8;">ወይም የክፍያ ስክሪንሾት ፋይል ይምረጡ</label>
+          <input type="file" id="depScreenshot" accept="image/*" style="padding: 6px; background: #0f172a; border: 1px solid #334155;">
+
+          <button class="btn" type="submit" style="background: #16a34a; margin-top: 10px;">✅ መረጃ መዝግብ</button>
+        </form>
+      </div>
+
+      <!-- WITHDRAW SUB-PAGE -->
+      <div id="withSubPage" class="card" style="display: none;">
+        <h3>Withdraw (ብር ማውጫ)</h3>
+        <form onsubmit="submitWithdraw(event)">
+          <label>ስምዎ</label>
+          <input type="text" id="withName" placeholder="ሙሉ ስም ያስገቡ" required>
+
+          <label>የሚያወጡት ብር መጠን</label>
+          <input type="number" id="withAmount" placeholder="50" min="50" required>
+
+          <label>የመቀበያ ዘዴ</label>
+          <select id="withMethod">
+            <option>Telebirr</option>
+            <option>CBE Bank</option>
+          </select>
+
+          <label>የስልክ / አካውንት ቁጥር</label>
+          <input type="text" id="withAcc" placeholder="09... / 1000..." required>
+
+          <button class="btn" style="background: #0284c7;" type="submit">✅ ብር ማውጫ ጥያቄ መዝግብ</button>
+        </form>
+      </div>
+
+      <!-- REFERRAL SUB-PAGE -->
+      <div id="refSubPage" class="card" style="display: none;">
+        <h3>Invite & My Referral Link</h3>
+        <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">ሰዎችን በመጋበዝ እያንዳንዱ ሰው ሲመዘገብ <b>20 ETB ቦነስ</b> ያግኙ!</p>
+        <br>
+        <label>የእርስዎ የጋበዛ ሊንክ (Referral Link)</label>
+        <input type="text" id="userReferralLink" readonly>
+        <button class="btn" style="background: #8b5cf6;" onclick="copyReferralLink()">📋 የሪፈራል ሊንክ ኮፒ አድርግ</button>
+      </div>
+
+      <div style="margin-top: 15px; text-align: center;">
+        <button onclick="resetAppAccount()" style="background: #dc2626; color: white; border: none; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer;">🗑️ አካውንት አጥፋና አዲስ ጀምር</button>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL PAGE -->
+    <div id="adminPanelPage" class="page">
+      <div style="margin-bottom: 15px;">
+        <h3 style="color: #ef4444;">⚙️ Admin Control Panel (Live)</h3>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" id="tabDepBtn" onclick="switchAdminTab('dep')">
+          1. መመዝገቢያ <span class="red-badge" id="depCountBadge" style="display:none;">0</span>
+        </button>
+        <button class="admin-tab-btn" id="tabWithBtn" onclick="switchAdminTab('with')">
+          2. የወጪ ጥያቄ <span class="red-badge" id="withCountBadge" style="display:none;">0</span>
+        </button>
+        <button class="admin-tab-btn" id="tabMemBtn" onclick="switchAdminTab('mem')">
+          3. የአባል ብዛት
+        </button>
+      </div>
+
+      <div id="adminListContainer">
+        <p style="font-size: 13px; color: #64748b; text-align: center; margin-top: 20px;">መረጃዎችን በመጫን ላይ...</p>
+      </div>
+    </div>
+
+    <!-- QUIZ PLAY INTERFACE -->
+    <div id="quizPlayPage" class="page">
+      <div class="card">
+        <div class="timer-box" id="timerDisplay">ቀሪ ሰዓት: 01:00</div>
+        <h3 id="qCategory">CerdionQuiz ጥያቄዎች</h3>
+        <p id="qText" style="font-size: 16px; margin: 15px 0; color: #f8fafc;">ጥያቄ እዚህ ይመጣል...</p>
+        <div id="optionsContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <div class="nav">
+    <div class="nav-item active" id="navQuiz" onclick="switchNavTab('homePage', this)">
+      <span>❓</span>
+      <span>ጥያቄ</span>
+    </div>
+    <div class="nav-item" id="navDemo" onclick="switchNavTab('demoQuizPage', this)">
+      <span>🎮</span>
+      <span>ዴሞ ጥያቄ</span>
+    </div>
+    <div class="nav-item" id="navMsg" onclick="switchNavTab('messagesPage', this)">
+      <span>📬</span>
+      <span>መልእክት</span>
+      <span class="nav-badge" id="msgBadge" style="display:none;">0</span>
+    </div>
+    <div class="nav-item" id="navDemoAcc" onclick="switchNavTab('demoAccountPage', this)">
+      <span>🟡</span>
+      <span>የዴሞ አካውንት</span>
+    </div>
+    <div class="nav-item" id="navRealAcc" onclick="switchNavTab('realAccountPage', this)">
+      <span>🟢</span>
+      <span>የኔ አካውንት</span>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCFBuMejhBpPeC6KDe...",
+      authDomain: "cerdionquiz.firebaseapp.com",
+      databaseURL: "https://cerdionquiz-default-rtdb.firebaseio.com",
+      projectId: "cerdionquiz",
+      storageBucket: "cerdionquiz.appspot.com",
+      messagingSenderId: "11951685719",
+      appId: "1:11951685719:web:4333366...",
+      measurementId: "G-4VVZT67XEC"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let clickCount = 0;
+    let isApprovedUser = localStorage.getItem('ky_isApproved') === 'true';
+    let registeredName = localStorage.getItem('ky_registeredName') || '';
+
+    let realBalance = isApprovedUser ? (parseFloat(localStorage.getItem('ky_realBalance')) || 0.00) : 0.00;
+    let wonBalance = isApprovedUser ? (parseFloat(localStorage.getItem('ky_wonBalance')) || 0.00) : 0.00;
+    let inviteCount = parseInt(localStorage.getItem('ky_inviteCount')) || 0;
+    let demoBalance = 500.00;
+    let lastReadMsgCount = parseInt(localStorage.getItem('ky_lastReadMsgCount')) || 0;
+
+    let userRefCode = localStorage.getItem('ky_refCode');
+    if (!userRefCode) {
+      userRefCode = 'KY-' + Math.floor(1000 + Math.random() * 9000);
+      localStorage.setItem('ky_refCode', userRefCode);
     }
 
-    const opts = Array.from(optionsSet).sort(() => Math.random() - 0.5);
-    const ansIndex = opts.indexOf(correctAns);
+    const currentUrl = window.location.origin + window.location.pathname;
+    const fullRefLink = currentUrl + '?ref=' + userRefCode;
+    document.getElementById('userReferralLink').value = fullRefLink;
 
-    mathBank.push({
-      id: `math_${a}_${op.sym}_${b}`,
-      q: qText,
-      opts: opts.map(String),
-      ans: ansIndex
+    const urlParams = new URLSearchParams(window.location.search);
+    const usedRefCode = urlParams.get('ref') || '';
+
+    function updateProfileDisplay() {
+      let displayNameEl = document.getElementById('displayProfileName');
+      let ppAvatarEl = document.getElementById('userPPAvatar');
+
+      if (isApprovedUser && registeredName) {
+        displayNameEl.innerText = registeredName;
+        ppAvatarEl.innerText = registeredName.charAt(0).toUpperCase();
+      } else {
+        displayNameEl.innerText = "ያልተረጋገጠ (Pending)";
+        ppAvatarEl.innerText = "?";
+        realBalance = 0.00;
+        wonBalance = 0.00;
+      }
+
+      document.getElementById('userBalance').innerText = realBalance.toFixed(2) + ' ETB';
+      document.getElementById('wonAmount').innerText = wonBalance.toFixed(2) + ' ETB';
+      document.getElementById('refCount').innerText = inviteCount;
+    }
+
+    updateProfileDisplay();
+
+    let currentAdminTab = 'dep';
+    let depositRequests = [];
+    let membersList = [];
+    let withdrawRequests = [];
+    let userPrivateMessages = [];
+
+    db.ref('depositRequests').on('value', (snapshot) => {
+      const data = snapshot.val();
+      depositRequests = data ? Object.values(data) : [];
+      updateBadges();
+      if(document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'dep') {
+        renderAdminPanel();
+      }
     });
-  }
 
-  return [...amharicQuestions, ...mathBank];
-}
+    db.ref('withdrawRequests').on('value', (snapshot) => {
+      const data = snapshot.val();
+      withdrawRequests = data ? Object.values(data) : [];
+      updateBadges();
+      if(document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'with') {
+        renderAdminPanel();
+      }
+    });
 
-const allQuestionsPool = generateQuestionBank(2000);
+    db.ref('membersList').on('value', (snapshot) => {
+      const data = snapshot.val();
+      membersList = data ? Object.values(data) : [];
 
-let currentQIndex = 0;
-let correctAnswersCount = 0;
-let timerInterval = null;
-let timeLeft = 60;
-let isQuizActive = false;
-let activeQuizQuestions = [];
+      let currentMember = membersList.find(m => m.refCode === userRefCode || (registeredName && m.name === registeredName));
+      if (currentMember) {
+        isApprovedUser = true;
+        registeredName = currentMember.name;
+        realBalance = parseFloat(currentMember.amount) || 0.00;
+        localStorage.setItem('ky_isApproved', 'true');
+        localStorage.setItem('ky_registeredName', registeredName);
+        localStorage.setItem('ky_realBalance', realBalance);
+        updateProfileDisplay();
+      }
 
-function startQuiz() {
-  if (!isApprovedUser) {
-    alert('አካውንትዎ ገና አልተረጋገጠም!');
-    switchNavTab('realAccountPage', document.getElementById('navRealAcc'));
-    showSubPage('depSubPage');
-    return;
-  }
-  if (realBalance < 20) {
-    alert('ለኳይዙ መግቢያ በቂ ሂሳብ (20 ETB) የለዎትም!');
-    switchNavTab('realAccountPage', document.getElementById('navRealAcc'));
-    showSubPage('depSubPage');
-    return;
-  }
-  realBalance -= 20;
-  document.getElementById('userBalance').innerText = realBalance.toFixed(2) + ' ETB';
-  localStorage.setItem('ky_realBalance', realBalance);
-  beginQuizSession();
-}
+      let myInvitedList = membersList.filter(m => m.refCodeUsed === userRefCode);
+      inviteCount = myInvitedList.length;
+      document.getElementById('refCount').innerText = inviteCount;
 
-function startDemoQuiz() {
-  beginQuizSession();
-}
+      if(document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'mem') {
+        renderAdminPanel();
+      }
+    });
 
-function beginQuizSession() {
-  currentQIndex = 0;
-  correctAnswersCount = 0;
-  timeLeft = 60;
-  isQuizActive = true;
-  activeQuizQuestions = [];
+    db.ref('privateMessages').on('value', (snapshot) => {
+      const data = snapshot.val();
+      let allMsgs = data ? Object.values(data) : [];
+      if (registeredName) {
+        userPrivateMessages = allMsgs.filter(m => m.userName === registeredName);
+        let msgListEl = document.getElementById('userMessagesList');
+        let msgBadge = document.getElementById('msgBadge');
 
-  // የአማርኛ ጥያቄዎችን እና የሂሳብ ጥያቄዎችን በማቀላቀል ያልታዩትን መምረጥ
-  let unseen = allQuestionsPool.filter(item => !seenQuestionKeys.includes(item.id));
-  if (unseen.length < 10) {
-    seenQuestionKeys = [];
-    localStorage.setItem('ky_seenQuestions', JSON.stringify([]));
-    unseen = [...allQuestionsPool];
-  }
+        let unreadCount = userPrivateMessages.length - lastReadMsgCount;
 
-  // በእያንዳንዱ ዙር የአማርኛ ጥያቄዎች በብዛት እንዲገቡ ለማድረግ
-  const amharicUnseen = unseen.filter(q => q.id.startsWith('am_')).sort(() => Math.random() - 0.5);
-  const mathUnseen = unseen.filter(q => q.id.startsWith('math_')).sort(() => Math.random() - 0.5);
+        if (userPrivateMessages.length > 0) {
+          if (unreadCount > 0 && !document.getElementById('messagesPage').classList.contains('active')) {
+            msgBadge.innerText = unreadCount;
+            msgBadge.style.display = 'inline-flex';
+          } else {
+            msgBadge.style.display = 'none';
+          }
 
-  const pickedAmharic = amharicUnseen.slice(0, 6);
-  const pickedMath = mathUnseen.slice(0, 4);
-  const selected = [...pickedAmharic, ...pickedMath].sort(() => Math.random() - 0.5);
+          msgListEl.innerHTML = userPrivateMessages.map(m => `
+            <div style="background: #0f172a; padding: 10px; border-radius: 8px; border-left: 4px solid #38bdf8; font-size: 13px;">
+              <div>${m.message}</div>
+              <div style="font-size: 10px; color: #64748b; margin-top: 4px;">ቀን: ${m.date}</div>
+            </div>
+          `).join('');
+        } else {
+          msgBadge.style.display = 'none';
+          msgListEl.innerHTML = '<p style="font-size: 12px; color: #64748b; text-align: center;">ምንም አዲስ መልእክት የለም።</p>';
+        }
+      }
+    });
 
-  selected.forEach(item => seenQuestionKeys.push(item.id));
-  localStorage.setItem('ky_seenQuestions', JSON.stringify(seenQuestionKeys.slice(-2500)));
-
-  activeQuizQuestions = selected.map((item, i) => ({
-    q: `${i + 1}. ${item.q}`,
-    opts: item.opts,
-    ans: item.ans
-  }));
-
-  showPage('quizPlayPage');
-  startTimer();
-  loadQuestion(currentQIndex);
-}
-
-function startTimer() {
-  clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    timeLeft--;
-    let min = Math.floor(timeLeft / 60);
-    let sec = timeLeft % 60;
-    document.getElementById('timerDisplay').innerText = `ቀሪ ሰዓት: ${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      triggerQuizLoss("ጊዜው አልቋል! ጨዋታውን ተሸንፈዋል!");
+    function handleSettingsClick() {
+      clickCount++;
+      if (clickCount >= 5) {
+        clickCount = 0;
+        let pass = prompt("የአድሚን የይለፍ ቃል ያስገቡ:");
+        if (pass === "182418") {
+          alert("ወደ አድሚን ፓነል ገብተዋል!");
+          showPage('adminPanelPage');
+          currentAdminTab = 'dep';
+          switchAdminTab('dep');
+        } else if (pass !== null) {
+          alert("የተሳሳተ የይለፍ ቃል!");
+        }
+      }
     }
-  }, 1000);
-}
 
-function triggerQuizLoss(msg) {
-  if (!isQuizActive) return;
-  isQuizActive = false;
-  clearInterval(timerInterval);
-  alert(msg);
-  showPage('homePage');
-}
+    function switchNavTab(pageId, el) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if(el) el.classList.add('active');
+
+      if (pageId === 'messagesPage') {
+        lastReadMsgCount = userPrivateMessages.length;
+        localStorage.setItem('ky_lastReadMsgCount', lastReadMsgCount);
+        document.getElementById('msgBadge').style.display = 'none';
+      }
+
+      showPage(pageId);
+    }
+
+    function showSubPage(id) {
+      const ids = ['depSubPage', 'withSubPage', 'refSubPage'];
+      ids.forEach(s => {
+        let el = document.getElementById(s);
+        if (s === id) {
+          el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    function copyReferralLink() {
+      let input = document.getElementById('userReferralLink');
+      input.select();
+      document.execCommand("copy");
+      alert('የሪፈራል ሊንክዎ ኮፒ ተደርጓል! 📋');
+    }
+
+    function resetAppAccount() {
+      if (confirm('እርግጠኛ ነዎት ይህንን አካውንት አጥፍተው አዲስ መጀመር ይፈልጋሉ?')) {
+        localStorage.clear();
+        alert('የቆየው አካውንት ተጠፍቷል! ገጹ አዲስ ሆኖ ይከፈታል።');
+        window.location.reload();
+      }
+    }
+
+    // 🌟 AMHARIC + MATH QUESTIONS + NO-REPEAT LOGIC
+    let seenQuestionKeys = JSON.parse(localStorage.getItem('ky_seenQuestions') || '[]');
+
+    function generateQuestionBank(mathCount = 2000) {
+      const amharicQuestions = [
+        { id: 'am_1', q: "የኢትዮጵያ ዋና ከተማ ማናት?", opts: ["ጎንደር", "አዲስ አበባ", "ባህር ዳር", "መቀሌ"], ans: 1 },
+        { id: 'am_2', q: "በአፍሪካ ቀንድ የሚገኝ እና የአፍሪካ ህብረት መቀመጫ የሆነች ሀገር የትኛዋ ናት?", opts: ["ኬንያ", "ኢትዮጵያ", "ሱዳን", "ዩጋንዳ"], ans: 1 },
+        { id: 'am_3', q: "የዓለማችን ረጅሙ ወንዝ የትኛው ነው?", opts: ["አማዞን", "አባይ (ናይል)", "ኮንጎ", "ሚሲሲፒ"], ans: 1 },
+        { id: 'am_4', q: "በኦሎምፒክ ታሪክ የመጀመሪያውን የወርቅ ሜዳሊያ ለኢትዮጵያ ያስገኘ አትሌት ማነው?", opts: ["ኃይሌ ገብረሥላሴ", "አበበ ቢቂላ", "ቀነኒሳ በቀለ", "ሚሩጽ ይፍጠር"], ans: 1 },
+        { id: 'am_5', q: "'Photosynthesis' በዋናነት ምንን ይገልጻል?", opts: ["የተግባር ፈጣን የለውጥ መጠን", "ተክሎች በብርሃን ኃይል ምግብ የሚያዘጋጁበት ሂደት", "የውሃ ፍሰት", "የብረት መቅላት"], ans: 1 },
+        { id: 'am_6', q: "የኮምፒዩተር ዋና ማዕከላዊ ማቀነባበሪያ ክፍል ምን ይባላል?", opts: ["RAM", "CPU", "GPU", "HDD"], ans: 1 },
+        { id: 'am_7', q: "በአንድ ባይት (Byte) ውስጥ ስንት ቢቶች (Bits) አሉ?", opts: ["4", "8", "16", "32"], ans: 1 },
+        { id: 'am_8', q: "የውሃ ኬሚካላዊ ቀመር (Formula) ማነው?", opts: ["CO2", "H2O", "NaCl", "O2"], ans: 1 },
+        { id: 'am_9', q: "የብርሃን ፍጥነት በሰከንድ በግምት ስንት ነው?", opts: ["300,000 ኪ.ሜ", "1,500 ኪ.ሜ", "340 ሜትር", "100,000 ኪ.ሜ"], ans: 0 },
+        { id: 'am_10', q: "በእግር ኳስ ጨዋታ በአንድ ቡድን ውስጥ በሜዳ ላይ የሚጫወቱ ተጫዋቾች ብዛት ስንት ነው?", opts: ["9", "10", "11", "12"], ans: 2 },
+        { id: 'am_11', q: "የዓለማችን ትልቁ ውቅያኖስ የትኛው ነው?", opts: ["የህንድ ውቅያኖስ", "የአትላንቲክ ውቅያኖስ", "የፓስፊክ ውቅያኖስ", "የአርክቲክ ውቅያኖስ"], ans: 2 },
+        { id: 'am_12', q: "በአንድ ዓመት ውስጥ ስንት ወራት አሉ?", opts: ["10", "11", "12", "13"], ans: 2 },
+        { id: 'am_13', q: "የሰው ልጅ ልብ በመደበኛ ስንት ክፍሎች (Chambers) አሉት?", opts: ["2", "3", "4", "6"], ans: 2 },
+        { id: 'am_14', q: "የኢትዮጵያ ብሔራዊ ምንዛሬ ምን ይባላል?", opts: ["ዶላር", "ብር (ETB)", "ሺሊንግ", "ፓውንድ"], ans: 1 },
+        { id: 'am_15', q: "ለፀሐይ በጣም ቅርብ የሆነችው ፕላኔት የትኛዋ ናት?", opts: ["ማርስ", "ሜርኩሪ", "ቬነስ", "ሳተርን"], ans: 1 },
+        { id: 'am_16', q: "በዓለም ላይ በህዝብ ብዛት ቀዳሚ የሆነችው ሀገር የትኛዋ ናት?", opts: ["ቻይና", "ህንድ", "አሜሪካ", "ኢንዶኔዥያ"], ans: 1 },
+        { id: 'am_17', q: "የ 'DNA' ዋና ተግባር ምንድን ነው?", opts: ["የኃይል ማመንጨት", "የዘር ውርስ መረጃን መያዝ", "የደም ዝውውር", "የምግብ መፈጨት"], ans: 1 },
+        { id: 'am_18', q: "በኮምፒዩተር ሳይንስ 'Algorithm' ማለት ምን ማለት ነው?", opts: ["የሃርድዌር ስብስብ", "ችግርን ለመፍታት የተደራጀ የደረጃዎች ስብስብ", "የስክሪን ጥራት", "የባትሪ መጠን"], ans: 1 },
+        { id: 'am_19', q: "የኢትዮጵያ ከፍተኛው ተራራ የትኛው ነው?", opts: ["ቱሉ ዲምቱ", "ራስ ዳሸን", "ባቱ ተራራ", "ኤርታሌ"], ans: 1 },
+        { id: 'am_20', q: "በአንድ ደቂቃ ውስጥ ስንት ሰከንዶች አሉ?", opts: ["30", "45", "60", "100"], ans: 2 },
+        { id: 'am_21', q: "'Diffusion' ቅንጣቶች ከየት ወደየት እንዲሰራጩ ያደርጋል?", opts: ["ከዝቅተኛ ወደ ከፍተኛ", "ከከፍተኛ ኮንሰንትሬሽን ወደ ዝቅተኛ", "በእኩል መጠን ብቻ", "አይሰራጭም"], ans: 1 },
+        { id: 'am_22', q: "'Osmosis' የትኛውን ንጥረ ነገር ንቅናቄ ይገልጻል?", opts: ["የውሃ በከፊል የሚያሳልፍ ሽፋን በኩል መንቀሳቀስ", "የጋዝ ንቅናቄ", "የብረት ሙቀት", "የአፈር መሸርሸር"], ans: 0 },
+        { id: 'am_23', q: "'Prime number' የሚባለው ቁጥር ባህሪ ምንድን ነው?", opts: ["በሁሉም ቁጥሮች የሚካፈል", "ከ1 በላይ በ1ና በራሱ ብቻ የሚካፈል ሙሉ ቁጥር", "ሁልጊዜ ዜሮ የሆነ", "በ2 ብቻ የሚካፈል"], ans: 1 },
+        { id: 'am_24', q: "የ 'Newton's first law' ምንን ያብራራል?", opts: ["ኃይል ከጅምላ ጋር እኩል መሆኑን", "ውጫዊ ኃይል ካልገባ ነገር የእረፍት ወይም የቋሚ ፍጥነት ሁኔታውን ይጠብቃል", "ስበት ከፍጥነት ጋር ይጨምራል", "ሙቀት ከብርሃን ጋር"], ans: 1 },
+        { id: 'am_25', q: "በኬሚስትሪ የ 'pH' መለኪያ ምንን ያሳያል?", opts: ["የሙቀት መጠንን", "የመፍትሄ አሲዳማነት ወይም ቤዝነትን", "የግፊት መጠን", "የድምጽ ፍጥነት"], ans: 1 },
+        { id: 'am_26', q: "የምድር ስበት ቋሚ (Gravity) በግምት ስንት ነው?", opts: ["9.8 m/s²", "3.14 m/s", "300,000 km/s", "1.6 m/s²"], ans: 0 },
+        { id: 'am_27', q: "የኢትዮጵያ የሰዓት አቆጣጠር ከምዕራባውያን (GMT+3) በምን ያህል ይለያል?", opts: ["6 ሰዓት", "3 ሰዓት", "1 ሰዓት", "12 ሰዓት"], ans: 0 },
+        { id: 'am_28', q: "በአንድ ኪሎግራም ውስጥ ስንት ግራም አለ?", opts: ["100", "500", "1000", "10000"], ans: 2 },
+        { id: 'am_29', q: "የቀስተ ደመና (Rainbow) ቀለማት ብዛት ስንት ነው?", opts: ["5", "6", "7", "8"], ans: 2 },
+        { id: 'am_30', q: "የፀሐይ ብርሃን ወደ ምድር ለመድረስ በግምት ምን ያህል ጊዜ ይወስዳል?", opts: ["8 ሰከንድ", "8 ደቂቃ ገደማ", "8 ሰዓት", "8 ቀን"], ans: 1 }
+      ];
+
+      const mathBank = [];
+      const operators = [
+        { sym: '+', fn: (a, b) => a + b },
+        { sym: '-', fn: (a, b) => a - b },
+        { sym: '×', fn: (a, b) => a * b }
+      ];
+
+      for (let i = 0; i < mathCount; i++) {
+        const op = operators[i % operators.length];
+        let a = Math.floor(Math.random() * 90) + 10;
+        let b = op.sym === '×' ? Math.floor(Math.random() * 15) + 2 : Math.floor(Math.random() * 90) + 10;
+        if (op.sym === '-' && b > a) [a, b] = [b, a];
+
+        const correctAns = op.fn(a, b);
+        const qText = `ስንት ነው፦ ${a} ${op.sym} ${b} = ?`;
+
+        const optionsSet = new Set([correctAns]);
+        while (optionsSet.size < 4) {
+          let offset = Math.floor(Math.random() * 15) + 1;
+          if (Math.random() < 0.5) offset = -offset;
+          optionsSet.add(correctAns + offset);
+        }
+
+        const opts = Array.from(optionsSet).sort(() => Math.random() - 0.5);
+        const ansIndex = opts.indexOf(correctAns);
+
+        mathBank.push({
+          id: `math_${a}_${op.sym}_${b}`,
+          q: qText,
+          opts: opts.map(String),
+          ans: ansIndex
+        });
+      }
+
+      return [...amharicQuestions, ...mathBank];
+    }
+
+    const allQuestionsPool = generateQuestionBank(2000);
+
+    let currentQIndex = 0;
+    let correctAnswersCount = 0;
+    let timerInterval = null;
+    let timeLeft = 60;
+    let isQuizActive = false;
+    let activeQuizQuestions = [];
+
+    function startQuiz() {
+      if (!isApprovedUser) {
+        alert('አካውንትዎ ገና አልተረጋገጠም!');
+        switchNavTab('realAccountPage', document.getElementById('navRealAcc'));
+        showSubPage('depSubPage');
+        return;
+      }
+      if (realBalance < 20) {
+        alert('ለኳይዙ መግቢያ በቂ ሂሳብ (20 ETB) የለዎትም!');
+        switchNavTab('realAccountPage', document.getElementById('navRealAcc'));
+        showSubPage('depSubPage');
+        return;
+      }
+      realBalance -= 20;
+      document.getElementById('userBalance').innerText = realBalance.toFixed(2) + ' ETB';
+      localStorage.setItem('ky_realBalance', realBalance);
+      beginQuizSession();
+    }
+
+    function startDemoQuiz() {
+      beginQuizSession();
+    }
+
+    function beginQuizSession() {
+      currentQIndex = 0;
+      correctAnswersCount = 0;
+      timeLeft = 60;
+      isQuizActive = true;
+      activeQuizQuestions = [];
+
+      let unseen = allQuestionsPool.filter(item => !seenQuestionKeys.includes(item.id));
+      if (unseen.length < 10) {
+        seenQuestionKeys = [];
+        localStorage.setItem('ky_seenQuestions', JSON.stringify([]));
+        unseen = [...allQuestionsPool];
+      }
+
+      const amharicUnseen = unseen.filter(q => q.id.startsWith('am_')).sort(() => Math.random() - 0.5);
+      const mathUnseen = unseen.filter(q => q.id.startsWith('math_')).sort(() => Math.random() - 0.5);
+
+      const pickedAmharic = amharicUnseen.slice(0, 6);
+      const pickedMath = mathUnseen.slice(0, 4);
+      const selected = [...pickedAmharic, ...pickedMath].sort(() => Math.random() - 0.5);
+
+      selected.forEach(item => seenQuestionKeys.push(item.id));
+      localStorage.setItem('ky_seenQuestions', JSON.stringify(seenQuestionKeys.slice(-2500)));
+
+      activeQuizQuestions = selected.map((item, i) => ({
+        q: `${i + 1}. ${item.q}`,
+        opts: item.opts,
+        ans: item.ans
+      }));
+
+      showPage('quizPlayPage');
+      startTimer();
+      loadQuestion(currentQIndex);
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        let min = Math.floor(timeLeft / 60);
+        let sec = timeLeft % 60;
+        document.getElementById('timerDisplay').innerText = `ቀሪ ሰዓት: ${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          triggerQuizLoss("ጊዜው አልቋል! ጨዋታውን ተሸንፈዋል!");
+        }
+      }, 1000);
+    }
+
+    function triggerQuizLoss(msg) {
+      if (!isQuizActive) return;
+      isQuizActive = false;
+      clearInterval(timerInterval);
+      alert(msg);
+      showPage('homePage');
+    }
+
+    function loadQuestion(idx) {
+      if (idx >= activeQuizQuestions.length) {
+        clearInterval(timerInterval);
+        isQuizActive = false;
+
+        if (correctAnswersCount === 10) {
+          alert("እንኳን ደስ አለዎት! 10ቱንም ጥያቄዎች በትክክል መልሰዋል 🎉 200 ብር አሸንፈዋል!");
+          wonBalance += 200;
+          realBalance += 200;
+        } else if (correctAnswersCount >= 8) {
+          alert(`ጥሩ ሙከራ! ${correctAnswersCount}/10 መልሰዋል 🎉 የመግቢያ ብርዎ (20 ETB) ተመልሶልዎታል!`);
+          realBalance += 20;
+        } else {
+          alert(`ጨዋታውን ጨርሰዋል! 10 ጥያቄዎች ውስጥ ${correctAnswersCount} ብቻ ትክክል መልሰዋል።`);
+        }
+
+        document.getElementById('wonAmount').innerText = wonBalance.toFixed(2) + ' ETB';
+        document.getElementById('userBalance').innerText = realBalance.toFixed(2) + ' ETB';
+        localStorage.setItem('ky_realBalance', realBalance);
+        localStorage.setItem('ky_wonBalance', wonBalance);
+        showPage('homePage');
+        return;
+      }
+
+      let q = activeQuizQuestions[idx];
+      document.getElementById('qText').innerText = q.q;
+      let cont = document.getElementById('optionsContainer');
+      cont.innerHTML = '';
+      q.opts.forEach((opt, i) => {
+        let div = document.createElement('div');
+        div.className = 'quiz-option';
+        div.innerText = opt;
+        div.onclick = () => {
+          if (i === q.ans) correctAnswersCount++;
+          currentQIndex++;
+          loadQuestion(currentQIndex);
+        };
+        cont.appendChild(div);
+      });
+    }
+
+    function submitDeposit(e) {
+      e.preventDefault();
+      let name = document.getElementById('depName').value.trim();
+      let method = document.getElementById('depMethod').value;
+      let amount = parseFloat(document.getElementById('depAmount').value);
+      let txId = document.getElementById('depTxId').value.trim();
+      let fileInput = document.getElementById('depScreenshot');
+
+      if (!name || isNaN(amount) || amount <= 0 || amount % 20 !== 0) {
+        alert('እባክዎ ሙሉ ስምዎን እና የብር መጠን በትክክል ይሙሉ!');
+        return;
+      }
+
+      if (!txId && (!fileInput.files || !fileInput.files[0])) {
+        alert('እባክዎ Transaction ID ያስገቡ ወይም የክፍያ ስክሪንሾት ይምረጡ (ከአንዱ አንዱ ግዴታ ነው)!');
+        return;
+      }
+
+      registeredName = name;
+      let reqId = 'dep_' + Date.now();
+
+      const saveData = (imgBase64) => {
+        db.ref('depositRequests/' + reqId).set({
+          id: reqId,
+          name: name,
+          method: method,
+          date: new Date().toLocaleDateString(),
+          amount: amount,
+          txId: txId || 'ስክሪንሾት ብቻ',
+          screenshot: imgBase64 || '',
+          refCode: userRefCode,
+          refCodeUsed: usedRefCode,
+          reqStatus: "pending"
+        }).then(() => {
+          alert('✅ መረጃዎ በስኬት ተመዝግቧል! አድሚኑ እስኪያጸድቀው ይጠብቁ።');
+          document.getElementById('depName').value = '';
+          document.getElementById('depAmount').value = '';
+          document.getElementById('depTxId').value = '';
+          document.getElementById('depScreenshot').value = '';
+        });
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        let reader = new FileReader();
+        reader.onload = function(e) {
+          saveData(e.target.result);
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        saveData('');
+      }
+    }
+
+    function submitWithdraw(e) {
+      e.preventDefault();
+      let name = document.getElementById('withName').value.trim();
+      let amount = parseFloat(document.getElementById('withAmount').value);
+      let method = document.getElementById('withMethod').value;
+      let acc = document.getElementById('withAcc').value.trim();
+
+      if (!name || isNaN(amount) || !acc) {
+        alert('እባክዎ ሁሉንም መስኮች በትክክል ይሙሉ!');
+        return;
+      }
+
+      let reqId = 'with_' + Date.now();
+      db.ref('withdrawRequests/' + reqId).set({
+        id: reqId,
+        name: name,
+        date: new Date().toLocaleDateString(),
+        amount: amount,
+        method: method,
+        acc: acc,
+        reqStatus: "pending"
+      }).then(() => {
+        alert('✅ የብር ማውጫ ጥያቄዎ ተመዝግቧል!');
+        document.getElementById('withName').value = '';
+        document.getElementById('withAmount').value = '';
+        document.getElementById('withAcc').value = '';
+      });
+    }
+
+    function updateBadges() {
+      let pendingDeps = depositRequests.filter(r => r.reqStatus === 'pending');
+      let pendingWiths = withdrawRequests.filter(r => r.reqStatus === 'pending');
+      document.getElementById('depCountBadge').innerText = pendingDeps.length;
+      document.getElementById('depCountBadge').style.display = pendingDeps.length > 0 ? 'inline-flex' : 'none';
+      document.getElementById('withCountBadge').innerText = pendingWiths.length;
+      document.getElementById('withCountBadge').style.display = pendingWiths.length > 0 ? 'inline-flex' : 'none';
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.getElementById('tabDepBtn').className = 'admin-tab-btn ' + (tab === 'dep' ? 'active' : '');
+      document.getElementById('tabWithBtn').className = 'admin-tab-btn ' + (tab === 'with' ? 'active' : '');
+      document.getElementById('tabMemBtn').className = 'admin-tab-btn ' + (tab === 'mem' ? 'active' : '');
+      renderAdminPanel();
+    }
+
+    function renderAdminPanel() {
+      updateBadges();
+      let container = document.getElementById('adminListContainer');
+      container.innerHTML = '';
+
+      if (currentAdminTab === 'dep') {
+        if (depositRequests.length === 0) {
+          container.innerHTML = '<p style="font-size: 13px; color: #64748b; text-align: center; margin-top: 20px;">ምንም የመመዝገቢያ ጥያቄ የለም።</p>';
+          return;
+        }
+
+        depositRequests.forEach((req) => {
+          let card = document.createElement('div');
+          card.className = 'user-card';
+          card.innerHTML = `
+            <div><b>ስም:</b> ${req.name}</div>
+            <div><b>መጠን:</b> ${req.amount} ETB | <b>ዘዴ:</b> ${req.method || 'Telebirr'}</div>
+            <div><b>Tx ID:</b> <span style="color: #f59e0b; font-weight: bold;">${req.txId || 'የለም'}</span></div>
+            <div><b>ቀን:</b> ${req.date}</div>
+            ${req.screenshot ? `<div style="margin-top: 5px;"><a href="${req.screenshot}" target="_blank"><img src="${req.screenshot}" style="max-width: 100%; max-height: 150px; border-radius: 6px; border: 1px solid #38bdf8;" /></a></div>` : ''}
+            <div style="display: flex; gap: 6px; margin-top: 8px;">
+              <button class="btn btn-approve" onclick="approveDeposit('${req.id}')">Approve (አጽድቅ)</button>
+              <button class="btn-delete" onclick="deleteDepositPermanently('${req.id}')">🗑️ አጥፋ</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+      } else if (currentAdminTab === 'with') {
+        if (withdrawRequests.length === 0) {
+          container.innerHTML = '<p style="font-size: 13px; color: #64748b; text-align: center; margin-top: 20px;">ምንም የወጪ ጥያቄ የለም።</p>';
+          return;
+        }
+
+        withdrawRequests.forEach((req) => {
+          let card = document.createElement('div');
+          card.className = 'user-card';
+          card.innerHTML = `
+            <div><b>ስም:</b> ${req.name}</div>
+            <div><b>መጠን:</b> ${req.amount} ETB | <b>ዘዴ:</b> ${req.method} (${req.acc})</div>
+            <div style="display: flex; gap: 6px; margin-top: 8px;">
+              <button class="btn btn-approve" onclick="approveWithdraw('${req.id}')">Approve (አጽድቅ)</button>
+              <button class="btn-delete" onclick="deleteWithdrawPermanently('${req.id}')">🗑️ አጥፋ</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+      } else if (currentAdminTab === 'mem') {
+        let card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <h3 style="color: #38bdf8; text-align: center; margin-bottom: 12px;">👥 አጠቃላይ የተረጋገጡ አባላት: ${membersList.length}</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            ${membersList.length === 0 ? '<p style="font-size: 12px; color: #64748b; text-align: center;">ምንም አባል የለም።</p>' : membersList.map((m) => {
+              let refCount = membersList.filter(sub => sub.refCodeUsed === m.refCode).length;
+              return `
+              <div style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <div style="font-weight: bold; font-size: 15px; color: #f8fafc;">${m.name} (-${m.amount} ETB)</div>
+                    <div style="font-size: 11px; color: #38bdf8; margin-top: 2px;">የጋበዟቸው: <b>${refCount} ሰው</b></div>
+                    <div style="font-size: 10px; color: #64748b;">ቀን: ${m.date}</div>
+                  </div>
+                  <button onclick="removeMember('${m.id}')" style="background: #dc2626; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer;">🗑️ አስወጣ</button>
+                </div>
+                <div style="margin-top: 8px; display: flex; gap: 6px;">
+                  <input type="text" id="msg_${m.id}" placeholder="ለዚህ ተጠቃሚ የግል መልእክት ጻፍ..." style="margin: 0; font-size: 12px; padding: 6px;">
+                  <button onclick="sendPrivateMessage('${m.name}', '${m.id}')" style="background: #0284c7; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap;">📬 ላክ</button>
+                </div>
+              </div>
+            `}).join('')}
+          </div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function approveDeposit(id) {
+      let req = depositRequests.find(r => r.id === id);
+      if (req) {
+        db.ref('membersList/' + req.id).set({
+          id: req.id,
+          name: req.name,
+          date: req.date,
+          amount: req.amount,
+          refCode: req.refCode,
+          refCodeUsed: req.refCodeUsed || ''
+        });
+
+        if (req.refCodeUsed) {
+          let inviter = membersList.find(m => m.refCode === req.refCodeUsed);
+          if (inviter) {
+            let updatedAmount = parseFloat(inviter.amount) + 20;
+            db.ref('membersList/' + inviter.id).update({ amount: updatedAmount });
+
+            let msgId = 'msg_' + Date.now();
+            db.ref('privateMessages/' + msgId).set({
+              id: msgId,
+              userName: inviter.name,
+              message: `🎉 እንኳን ደስ አለዎት! '${req.name}' የተባለ ሰው በሊንክዎ በመግባቱ 20 ETB የሪፈራል ቦነስ አግኝተዋል!`,
+              date: new Date().toLocaleDateString()
+            });
+          }
+        }
+
+        db.ref('depositRequests/' + id).remove();
+        alert('ጥያቄው ጸድቋል! የተጠቃሚው አካውንት ተከፍቷል። ✅');
+      }
+    }
+
+    function deleteDepositPermanently(id) {
+      if (confirm('ይህንን ጥያቄ ማጥፋት ይፈልጋሉ?')) {
+        db.ref('depositRequests/' + id).remove();
+      }
+    }
+
+    function approveWithdraw(id) {
+      let req = withdrawRequests.find(r => r.id === id);
+      if (req) {
+        let msgId = 'msg_' + Date.now();
+        db.ref('privateMessages/' + msgId).set({
+          id: msgId,
+          userName: req.name,
+          message: `✅ የፈቀዱት የ ${req.amount} ETB የብር ማውጫ (Withdraw) ጥያቄዎ ጸድቆ ተልኳል!`,
+          date: new Date().toLocaleDateString()
+        });
+      }
+      db.ref('withdrawRequests/' + id).remove();
+      alert('የወጪ ጥያቄው ጸድቋል እና ለተጠቃሚው ማሳወቂያ ተልኳል! ✅');
+    }
+
+    function deleteWithdrawPermanently(id) {
+      if (confirm('ይህንን ጥያቄ ማጥፋት ይፈልጋሉ?')) {
+        db.ref('withdrawRequests/' + id).remove();
+      }
+    }
+
+    function removeMember(id) {
+      if (confirm('እርግጠኛ ነዎት ይህንን አባል ከአባል ዝርዝር ማገድ/ማስወጣት ይፈልጋሉ?')) {
+        db.ref('membersList/' + id).remove();
+        alert('አባሉ ከአባል ዝርዝር ተወግደዋል!');
+      }
+    }
+
+    function sendPrivateMessage(userName, memberId) {
+      let input = document.getElementById('msg_' + memberId);
+      let text = input.value.trim();
+      if (!text) {
+        alert('እባክዎ የመልእክት ሐሳብ ይጻፉ!');
+        return;
+      }
+
+      let msgId = 'msg_' + Date.now();
+      db.ref('privateMessages/' + msgId).set({
+        id: msgId,
+        userName: userName,
+        message: text,
+        date: new Date().toLocaleDateString()
+      }).then(() => {
+        alert(`መልእክቱ ለ ${userName} ተልኳል! ✅`);
+        input.value = '';
+      });
+    }
+  </script>
+</body>
+</html>
