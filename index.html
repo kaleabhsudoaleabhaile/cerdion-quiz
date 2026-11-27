@@ -71,7 +71,7 @@
       <div class="card">
         <h3>CerdionQuiz</h3>
         <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">
-          10 ጥያቄዎችን በ 50 ሰከንድ ውስጥ በመመለስ 150 ብር ያሸንፉ! ከ 8-9 ጥያቄ የመለሱ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።
+          10 ጥያቄዎችን በ 1 ደቂቃ ውስጥ በመመለስ ከ 8–10 ጥያቄ የመለሱ 150 ብር ያሸንፋሉ! የመግቢያ ሂሳብ 20 ETB።
         </p>
         <button class="btn" style="margin-top: 15px;" onclick="startQuiz()">Quiz ጀምር</button>
       </div>
@@ -244,7 +244,7 @@
     <!-- QUIZ PLAY INTERFACE -->
     <div id="quizPlayPage" class="page">
       <div class="card">
-        <div class="timer-box" id="timerDisplay">ቀሪ ሰዓት: 00:50</div>
+        <div class="timer-box" id="timerDisplay">ቀሪ ሰዓት: 01:00</div>
         <h3 id="qCategory">CerdionQuiz ጥያቄዎች</h3>
         <p id="qText" style="font-size: 16px; margin: 15px 0; color: #f8fafc;">ጥያቄ እዚህ ይመጣል...</p>
         <div id="optionsContainer"></div>
@@ -830,7 +830,7 @@
     let currentQIndex = 0;
     let correctAnswersCount = 0;
     let timerInterval = null;
-    let timeLeft = 50;
+    let timeLeft = 60;
     let isQuizActive = false;
     let activeQuizQuestions = [];
 
@@ -855,9 +855,9 @@
     function beginQuizSession() {
       currentQIndex = 0;
       correctAnswersCount = 0;
-      timeLeft = 50;
+      timeLeft = 60;
       isQuizActive = true;
-      document.getElementById('timerDisplay').innerText = 'ቀሪ ሰዓት: 00:50';
+      document.getElementById('timerDisplay').innerText = 'ቀሪ ሰዓት: 01:00';
 
       const excludedMathKeys = new Set();
       const mathQ1 = generateUnlimitedMathQuestion(excludedMathKeys);
@@ -931,15 +931,12 @@
         clearInterval(timerInterval);
         isQuizActive = false;
 
-        if (correctAnswersCount === totalQ) {
-          alert(`እንኳን ደስ አለዎት! ${totalQ}ቱንም ጥያቄዎች በትክክል መልሰዋል 🎉 150 ብር አሸንፈዋል!`);
+        if (correctAnswersCount >= 8) {
+          alert(`እንኳን ደስ አለዎት! ${correctAnswersCount}/${totalQ} ጥያቄዎችን በትክክል መልሰዋል 🎉 150 ብር አሸንፈዋል!`);
           wonBalance += 150;
           realBalance += 150;
-        } else if (correctAnswersCount >= 8 && correctAnswersCount <= 9) {
-          alert(`ጥሩ ሙከራ! ${correctAnswersCount}/${totalQ} መልሰዋል 🎉 የመግቢያ ብርዎ (20 ETB) ተመልሶልዎታል!`);
-          realBalance += 20;
         } else {
-          alert(`ጨዋታውን ጨርሰዋል! ${totalQ} ጥያቄዎች ውስጥ ${correctAnswersCount} ብቻ ትክክል መልሰዋል።`);
+          alert(`ጨዋታውን ጨርሰዋል! ${totalQ} ጥያቄዎች ውስጥ ${correctAnswersCount} መልሰዋል (ለማሸነፍ 8–10 ያስፈልጋል)።`);
         }
 
         syncBalanceToFirebase();
