@@ -316,6 +316,7 @@
     let clickCount = 0;
     let isApprovedUser = localStorage.getItem('ky_isApproved') === 'true';
     let registeredName = localStorage.getItem('ky_registeredName') || '';
+    let currentMemberId = localStorage.getItem('ky_memberId') || '';
 
     let realBalance = isApprovedUser ? (parseFloat(localStorage.getItem('ky_realBalance')) || 0.00) : 0.00;
     let wonBalance = isApprovedUser ? (parseFloat(localStorage.getItem('ky_wonBalance')) || 0.00) : 0.00;
@@ -335,6 +336,20 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const usedRefCode = urlParams.get('ref') || '';
+
+    function syncBalanceToFirebase() {
+      localStorage.setItem('ky_realBalance', realBalance.toFixed(2));
+      localStorage.setItem('ky_wonBalance', wonBalance.toFixed(2));
+      document.getElementById('userBalance').innerText = realBalance.toFixed(2) + ' ETB';
+      document.getElementById('wonAmount').innerText = wonBalance.toFixed(2) + ' ETB';
+
+      if (currentMemberId) {
+        db.ref('membersList/' + currentMemberId).update({
+          amount: parseFloat(realBalance.toFixed(2)),
+          won: parseFloat(wonBalance.toFixed(2))
+        });
+      }
+    }
 
     function updateProfileDisplay() {
       let displayNameEl = document.getElementById('displayProfileName');
@@ -389,14 +404,33 @@
       const data = snapshot.val();
       membersList = data ? Object.values(data) : [];
 
-      let currentMember = membersList.find(m => m.refCode === userRefCode || (registeredName && m.name === registeredName));
+      let currentMember = membersList.find(m =>
+        (currentMemberId && m.id === currentMemberId) ||
+        m.refCode === userRefCode ||
+        (registeredName && m.name === registeredName)
+      );
+
       if (currentMember) {
         isApprovedUser = true;
         registeredName = currentMember.name;
-        realBalance = parseFloat(currentMember.amount) || 0.00;
+        currentMemberId = currentMember.id;
+
+        const hasLocalBalance = localStorage.getItem('ky_realBalance') !== null;
+        if (!hasLocalBalance && typeof currentMember.amount !== 'undefined') {
+          realBalance = parseFloat(currentMember.amount) || 0.00;
+        } else if (typeof currentMember.amount !== 'undefined') {
+          realBalance = parseFloat(currentMember.amount);
+        }
+
+        if (typeof currentMember.won !== 'undefined') {
+          wonBalance = parseFloat(currentMember.won) || 0.00;
+        }
+
         localStorage.setItem('ky_isApproved', 'true');
         localStorage.setItem('ky_registeredName', registeredName);
-        localStorage.setItem('ky_realBalance', realBalance);
+        localStorage.setItem('ky_memberId', currentMemberId);
+        localStorage.setItem('ky_realBalance', realBalance.toFixed(2));
+        localStorage.setItem('ky_wonBalance', wonBalance.toFixed(2));
         updateProfileDisplay();
       }
 
@@ -630,8 +664,7 @@
         return;
       }
       realBalance -= 20;
-      document.getElementById('userBalance').innerText = realBalance.toFixed(2) + ' ETB';
-      localStorage.setItem('ky_realBalance', realBalance);
+      syncBalanceToFirebase();
       beginQuizSession();
     }
 
@@ -712,10 +745,7 @@
           alert(`ጨዋታውን ጨርሰዋል! 10 ጥያቄዎች ውስጥ ${correctAnswersCount} ብቻ ትክክል መልሰዋል።`);
         }
 
-        document.getElementById('wonAmount').innerText = wonBalance.toFixed(2) + ' ETB';
-        document.getElementById('userBalance').innerText = realBalance.toFixed(2) + ' ETB';
-        localStorage.setItem('ky_realBalance', realBalance);
-        localStorage.setItem('ky_wonBalance', wonBalance);
+        syncBalanceToFirebase();
         showPage('homePage');
         return;
       }
@@ -756,6 +786,7 @@
       }
 
       registeredName = name;
+      localStorage.setItem('ky_registeredName', registeredName);
       let reqId = 'dep_' + Date.now();
 
       const saveData = (imgBase64) => {
@@ -899,11 +930,12 @@
           <div style="display: flex; flex-direction: column; gap: 10px;">
             ${membersList.length === 0 ? '<p style="font-size: 12px; color: #64748b; text-align: center;">ምንም አባል የለም።</p>' : membersList.map((m) => {
               let refCount = membersList.filter(sub => sub.refCodeUsed === m.refCode).length;
+              let balVal = parseFloat(m.amount) || 0;
               return `
               <div style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <div>
-                    <div style="font-weight: bold; font-size: 15px; color: #f8fafc;">${m.name} (-${m.amount} ETB)</div>
+                    <div style="font-weight: bold; font-size: 15px; color: #f8fafc;">${m.name} (ቀሪ: ${balVal.toFixed(2)} ETB)</div>
                     <div style="font-size: 11px; color: #38bdf8; margin-top: 2px;">የጋበዟቸው: <b>${refCount} ሰው</b></div>
                     <div style="font-size: 10px; color: #64748b;">ቀን: ${m.date}</div>
                   </div>
@@ -976,19 +1008,25 @@
     function approveDeposit(id) {
       let req = depositRequests.find(r => r.id === id);
       if (req) {
-        db.ref('membersList/' + req.id).set({
-          id: req.id,
+        let existingMember = membersList.find(m => m.name === req.name || m.refCode === req.refCode);
+        let targetId = existingMember ? existingMember.id : req.id;
+        let currentBal = existingMember ? (parseFloat(existingMember.amount) || 0) : 0;
+        let newBal = currentBal + parseFloat(req.amount);
+
+        db.ref('membersList/' + targetId).set({
+          id: targetId,
           name: req.name,
-          date: req.date,
-          amount: req.amount,
-          refCode: req.refCode,
-          refCodeUsed: req.refCodeUsed || ''
+          date: existingMember ? existingMember.date : req.date,
+          amount: newBal,
+          won: existingMember ? (parseFloat(existingMember.won) || 0) : 0,
+          refCode: existingMember ? existingMember.refCode : req.refCode,
+          refCodeUsed: existingMember ? existingMember.refCodeUsed : (req.refCodeUsed || '')
         });
 
         if (req.refCodeUsed) {
           let inviter = membersList.find(m => m.refCode === req.refCodeUsed);
           if (inviter) {
-            let updatedAmount = parseFloat(inviter.amount) + 20;
+            let updatedAmount = (parseFloat(inviter.amount) || 0) + 20;
             db.ref('membersList/' + inviter.id).update({ amount: updatedAmount });
 
             let msgId = 'msg_' + Date.now();
@@ -1002,7 +1040,7 @@
         }
 
         db.ref('depositRequests/' + id).remove();
-        alert('ጥያቄው ጸድቋል! የተጠቃሚው አካውንት ተከፍቷል። ✅');
+        alert('ጥያቄው ጸድቋል! የተጠቃሚው ቀሪ ሂሳብ ታድሷል። ✅');
       }
     }
 
@@ -1015,6 +1053,13 @@
     function approveWithdraw(id) {
       let req = withdrawRequests.find(r => r.id === id);
       if (req) {
+        let member = membersList.find(m => m.name === req.name);
+        if (member) {
+          let currentBal = parseFloat(member.amount) || 0;
+          let remainingBal = Math.max(0, currentBal - parseFloat(req.amount));
+          db.ref('membersList/' + member.id).update({ amount: remainingBal });
+        }
+
         let msgId = 'msg_' + Date.now();
         db.ref('privateMessages/' + msgId).set({
           id: msgId,
@@ -1024,7 +1069,7 @@
         });
       }
       db.ref('withdrawRequests/' + id).remove();
-      alert('የወጪ ጥያቄው ጸድቋል እና ለተጠቃሚው ማሳወቂያ ተልኳል! ✅');
+      alert('የወጪ ጥያቄው ጸድቋል፣ ሂሳቡ ተቀንሷል እና ማሳወቂያ ተልኳል! ✅');
     }
 
     function deleteWithdrawPermanently(id) {
