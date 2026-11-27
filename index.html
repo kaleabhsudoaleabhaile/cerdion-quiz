@@ -217,8 +217,9 @@
 
     <!-- ADMIN PANEL PAGE -->
     <div id="adminPanelPage" class="page">
-      <div style="margin-bottom: 15px;">
+      <div style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
         <h3 style="color: #ef4444;">⚙️ Admin Control Panel (Live)</h3>
+        <button onclick="renderAdminPanel()" style="background: #334155; color: #38bdf8; border: 1px solid #475569; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer;">🔄 አድስ</button>
       </div>
 
       <div class="admin-tabs">
@@ -355,27 +356,37 @@
     let userPrivateMessages = [];
     let adminInboxMessages = [];
 
-    db.ref('depositRequests').on('value', (snapshot) => {
+    function snapshotToEntries(snapshot, fallbackPrefix) {
       const data = snapshot.val();
-      depositRequests = data ? Object.values(data) : [];
+      if (!data) return [];
+      if (Array.isArray(data)) {
+        return data
+          .map((item, idx) => item ? { ...item, id: item.id || String(idx) } : null)
+          .filter(Boolean);
+      }
+      return Object.entries(data)
+        .map(([key, item]) => item ? { ...item, id: item.id || key } : null)
+        .filter(Boolean);
+    }
+
+    db.ref('depositRequests').on('value', (snapshot) => {
+      depositRequests = snapshotToEntries(snapshot, 'dep');
       updateBadges();
-      if(document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'dep') {
+      if (document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'dep') {
         renderAdminPanel();
       }
     });
 
     db.ref('withdrawRequests').on('value', (snapshot) => {
-      const data = snapshot.val();
-      withdrawRequests = data ? Object.values(data) : [];
+      withdrawRequests = snapshotToEntries(snapshot, 'with');
       updateBadges();
-      if(document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'with') {
+      if (document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'with') {
         renderAdminPanel();
       }
     });
 
     db.ref('membersList').on('value', (snapshot) => {
-      const data = snapshot.val();
-      membersList = data ? Object.values(data) : [];
+      membersList = snapshotToEntries(snapshot, 'mem');
 
       let currentMember = membersList.find(m =>
         (currentMemberId && m.id === currentMemberId) ||
@@ -411,14 +422,13 @@
       inviteCount = myInvitedList.length;
       document.getElementById('refCount').innerText = inviteCount;
 
-      if(document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'mem') {
+      if (document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'mem') {
         renderAdminPanel();
       }
     });
 
     db.ref('privateMessages').on('value', (snapshot) => {
-      const data = snapshot.val();
-      let allMsgs = data ? Object.values(data) : [];
+      let allMsgs = snapshotToEntries(snapshot, 'msg');
       if (registeredName) {
         userPrivateMessages = allMsgs.filter(m => m.userName === registeredName);
         let msgListEl = document.getElementById('userMessagesList');
@@ -448,8 +458,13 @@
     });
 
     db.ref('userToAdminMessages').on('value', (snapshot) => {
-      const data = snapshot.val();
-      adminInboxMessages = data ? Object.values(data).reverse() : [];
+      const rawList = snapshotToEntries(snapshot, 'u2a');
+      rawList.sort((a, b) => {
+        const ta = parseInt(String(a.id || '').replace(/\D/g, ''), 10) || 0;
+        const tb = parseInt(String(b.id || '').replace(/\D/g, ''), 10) || 0;
+        return tb - ta;
+      });
+      adminInboxMessages = rawList;
       updateBadges();
       if (document.getElementById('adminPanelPage').classList.contains('active') && currentAdminTab === 'inbox') {
         renderAdminPanel();
@@ -470,13 +485,14 @@
         return;
       }
 
+      const now = new Date();
       const msgId = 'u2a_' + Date.now();
       const payload = {
         id: msgId,
         senderName: senderName,
         refCode: userRefCode,
         message: msgText,
-        date: new Date().toLocaleDateString()
+        date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
 
       btn.disabled = true;
@@ -1106,10 +1122,10 @@
           let card = document.createElement('div');
           card.className = 'user-card';
           card.innerHTML = `
-            <div><b>ስም:</b> ${req.name}</div>
-            <div><b>መጠን:</b> ${req.amount} ETB | <b>ዘዴ:</b> ${req.method || 'Telebirr'}</div>
+            <div><b>ስም:</b> ${req.name || 'ያልተገለጸ'}</div>
+            <div><b>መጠን:</b> ${req.amount || 0} ETB | <b>ዘዴ:</b> ${req.method || 'Telebirr'}</div>
             <div><b>Tx ID:</b> <span style="color: #f59e0b; font-weight: bold;">${req.txId || 'የለም'}</span></div>
-            <div><b>ቀን:</b> ${req.date}</div>
+            <div><b>ቀን:</b> ${req.date || ''}</div>
             ${req.screenshot ? `<div style="margin-top: 5px;"><a href="${req.screenshot}" target="_blank"><img src="${req.screenshot}" style="max-width: 100%; max-height: 150px; border-radius: 6px; border: 1px solid #38bdf8;" /></a></div>` : ''}
             <div style="display: flex; gap: 6px; margin-top: 8px;">
               <button class="btn btn-approve" onclick="approveDeposit('${req.id}')">Approve (አጽድቅ)</button>
@@ -1129,8 +1145,8 @@
           let card = document.createElement('div');
           card.className = 'user-card';
           card.innerHTML = `
-            <div><b>ስም:</b> ${req.name}</div>
-            <div><b>መጠን:</b> ${req.amount} ETB | <b>ዘዴ:</b> ${req.method} (${req.acc})</div>
+            <div><b>ስም:</b> ${req.name || 'ያልተገለጸ'}</div>
+            <div><b>መጠን:</b> ${req.amount || 0} ETB | <b>ዘዴ:</b> ${req.method || ''} (${req.acc || ''})</div>
             <div style="display: flex; gap: 6px; margin-top: 8px;">
               <button class="btn btn-approve" onclick="approveWithdraw('${req.id}')">Approve (አጽድቅ)</button>
               <button class="btn-delete" onclick="deleteWithdrawPermanently('${req.id}')">🗑️ አጥፋ</button>
@@ -1152,9 +1168,9 @@
               <div style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <div>
-                    <div style="font-weight: bold; font-size: 15px; color: #f8fafc;">${m.name} (ቀሪ: ${balVal.toFixed(2)} ETB)</div>
+                    <div style="font-weight: bold; font-size: 15px; color: #f8fafc;">${m.name || 'ያልተገለጸ'} (ቀሪ: ${balVal.toFixed(2)} ETB)</div>
                     <div style="font-size: 11px; color: #38bdf8; margin-top: 2px;">የጋበዟቸው: <b>${refCount} ሰው</b></div>
-                    <div style="font-size: 10px; color: #64748b;">ቀን: ${m.date}</div>
+                    <div style="font-size: 10px; color: #64748b;">ቀን: ${m.date || ''}</div>
                   </div>
                   <button onclick="removeMember('${m.id}')" style="background: #dc2626; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer;">🗑️ አስወጣ</button>
                 </div>
@@ -1174,20 +1190,26 @@
           return;
         }
 
+        let summaryHeader = document.createElement('div');
+        summaryHeader.style.cssText = 'font-size: 12px; color: #94a3b8; margin-bottom: 10px; display: flex; justify-content: space-between;';
+        summaryHeader.innerHTML = `<span>ጠቅላላ የተላኩ መልእክቶች: <b style="color:#38bdf8;">${adminInboxMessages.length}</b></span>`;
+        container.appendChild(summaryHeader);
+
         adminInboxMessages.forEach((msg) => {
+          const sender = msg.senderName || msg.name || 'ተጠቃሚ';
+          const text = msg.message || msg.text || '';
+          const dateStr = msg.date || '';
           let card = document.createElement('div');
           card.className = 'user-card';
           card.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <div><b>ከ:</b> <span style="color:#38bdf8;">${msg.senderName}</span></div>
-              <div style="font-size: 11px; color: #94a3b8;">${msg.date}</div>
+              <div><b>ከ:</b> <span style="color:#38bdf8;">${sender}</span> ${msg.refCode ? `<span style="font-size:10px; color:#94a3b8;">(${msg.refCode})</span>` : ''}</div>
+              <div style="font-size: 11px; color: #94a3b8;">${dateStr}</div>
             </div>
-            <div style="background: #0f172a; padding: 10px; border-radius: 8px; margin-top: 4px; font-size: 13px; color: #f8fafc;">
-              ${msg.message}
-            </div>
+            <div style="background: #0f172a; padding: 10px; border-radius: 8px; margin-top: 4px; font-size: 13px; color: #f8fafc; white-space: pre-wrap;">${text}</div>
             <div style="margin-top: 6px; display: flex; gap: 6px;">
               <input type="text" id="reply_${msg.id}" placeholder="ለዚህ ተጠቃሚ መልስ ጻፍ..." style="margin: 0; font-size: 12px; padding: 6px;">
-              <button onclick="replyToUserMessage('${msg.senderName}', '${msg.id}')" style="background: #16a34a; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap;">↩️ መልስ</button>
+              <button onclick="replyToUserMessage('${sender}', '${msg.id}')" style="background: #16a34a; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap;">↩️ መልስ</button>
               <button class="btn-delete" onclick="deleteAdminInboxMessage('${msg.id}')">🗑️ አጥፋ</button>
             </div>
           `;
