@@ -23,6 +23,7 @@
 
     .btn { width: 100%; padding: 12px; background: #6366f1; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; text-align: center; text-decoration: none; display: block; }
     .btn:hover { background: #4f46e5; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-approve { background: #16a34a; margin-top: 5px; flex: 1; }
     .btn-delete { background: #dc2626; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold; }
 
@@ -98,7 +99,7 @@
           <label>መልእክትዎ</label>
           <textarea id="toAdminMessageText" rows="3" placeholder="መልእክትዎን እዚህ ይጻፉ..." required></textarea>
 
-          <button type="submit" class="btn" style="background: #0284c7;">📤 ወደ አድሚን ላክ</button>
+          <button type="submit" id="sendToAdminBtn" class="btn" style="background: #0284c7;">📤 ወደ አድሚን ላክ</button>
         </form>
       </div>
     </div>
@@ -172,7 +173,7 @@
           <label style="font-size: 11px; color: #94a3b8;">ወይም የክፍያ ስክሪንሾት ፋይል ይምረጡ</label>
           <input type="file" id="depScreenshot" accept="image/*" style="padding: 6px; background: #0f172a; border: 1px solid #334155;">
 
-          <button class="btn" type="submit" style="background: #16a34a; margin-top: 10px;">✅ መረጃ መዝግብ</button>
+          <button class="btn" id="submitDepositBtn" type="submit" style="background: #16a34a; margin-top: 10px;">✅ መረጃ መዝግብ</button>
         </form>
       </div>
 
@@ -269,18 +270,21 @@
   </div>
 
   <script>
+    // በfirebaseConfig ውስጥ የእርስዎ ትክክለኛ apiKey እና appId መቀመጥ አለባቸው
     const firebaseConfig = {
-      apiKey: "AIzaSyCFBuMejhBpPeC6KDe...",
+      apiKey: "YOUR_FIREBASE_API_KEY",
       authDomain: "cerdionquiz.firebaseapp.com",
       databaseURL: "https://cerdionquiz-default-rtdb.firebaseio.com",
       projectId: "cerdionquiz",
       storageBucket: "cerdionquiz.appspot.com",
       messagingSenderId: "11951685719",
-      appId: "1:11951685719:web:4333366...",
+      appId: "YOUR_FIREBASE_APP_ID",
       measurementId: "G-4VVZT67XEC"
     };
 
-    firebase.initializeApp(firebaseConfig);
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
     const db = firebase.database();
 
     let clickCount = 0;
@@ -316,7 +320,7 @@
         db.ref('membersList/' + currentMemberId).update({
           amount: parseFloat(realBalance.toFixed(2)),
           won: parseFloat(wonBalance.toFixed(2))
-        });
+        }).catch(() => {});
       }
     }
 
@@ -454,25 +458,42 @@
 
     function sendMessageToAdmin(e) {
       e.preventDefault();
-      let senderName = document.getElementById('toAdminSenderName').value.trim();
-      let msgText = document.getElementById('toAdminMessageText').value.trim();
+      const senderNameInput = document.getElementById('toAdminSenderName');
+      const msgTextInput = document.getElementById('toAdminMessageText');
+      const btn = document.getElementById('sendToAdminBtn');
+
+      const senderName = senderNameInput.value.trim();
+      const msgText = msgTextInput.value.trim();
 
       if (!senderName || !msgText) {
         alert('እባክዎ ስምዎን እና መልእክትዎን ያስገቡ!');
         return;
       }
 
-      let msgId = 'u2a_' + Date.now();
-      db.ref('userToAdminMessages/' + msgId).set({
+      const msgId = 'u2a_' + Date.now();
+      const payload = {
         id: msgId,
         senderName: senderName,
         refCode: userRefCode,
         message: msgText,
         date: new Date().toLocaleDateString()
-      }).then(() => {
-        alert('✅ መልእክትዎ ወደ አድሚኑ በስኬት ተልኳል!');
-        document.getElementById('toAdminMessageText').value = '';
-      });
+      };
+
+      btn.disabled = true;
+      btn.innerText = '⏳ በመላክ ላይ...';
+
+      db.ref('userToAdminMessages/' + msgId).set(payload)
+        .then(() => {
+          alert('✅ መልእክትዎ ወደ አድሚኑ በስኬት ተልኳል!');
+          msgTextInput.value = '';
+        })
+        .catch((err) => {
+          alert('❌ መልእክት መላክ አልተቻለም፦ ' + (err && err.message ? err.message : 'የFirebase ቅንብር ወይም ኢንተርኔት ያረጋግጡ'));
+        })
+        .finally(() => {
+          btn.disabled = false;
+          btn.innerText = '📤 ወደ አድሚን ላክ';
+        });
     }
 
     function handleSettingsClick() {
@@ -635,7 +656,7 @@
       { name: "IFAB Dropped Ball", correct: "ኳሱ ሲቆም የመጨረሻ ንክኪው ለነበረው ቡድን ይሰጣል", d1: "ለዳኛው ይሰጣል", d2: "ለተቀመጠ ተጫዋች ይሰጣል", d3: "ለተመልካች ይሰጣል" },
       { name: "Tennis Tie-Break", correct: "በመደበኛ 6-6 አቻ ሲወጣ በአብዛኛው እስከ 7 ነጥብ (በ2 ልዩነት) ይደርሳል", d1: "3 ነጥብ ብቻ ነው", d2: "21 ነጥብ ነው", d3: "50 ነጥብ ነው" },
       { name: "Handball Steps", correct: "ኳስ ይዞ ያለ ማንጠር በመደበኛ 3 እርምጃ መራመድ ይቻላል", d1: "10 እርምጃ ይቻላል", d2: "1 እርምጃ ብቻ ነው", d3: "20 እርምጃ ይቻላል" },
-      { name: "Swimming Individual Medley", correct: "Butterfly, Backstroke, Breaststroke, Freestyle በቅደም ተከተል ይከናወናል", d1: "Freestyle, Butterfly, Backstroke, Breaststroke ነው", d2: "Backstroke, Freestyle, Butterfly, Breaststroke ነው", d3: "Breaststroke, Freestyle, Backstroke, Butterfly ነው" },
+      { name: "Swimming Individual Medley", correct: "Butterfly, Backstroke, Breaststroke, Freestyle በቅደም ተከተል ይከናወናሉ", d1: "Freestyle, Butterfly, Backstroke, Breaststroke ነው", d2: "Backstroke, Freestyle, Butterfly, Breaststroke ነው", d3: "Breaststroke, Freestyle, Backstroke, Butterfly ነው" },
       { name: "Sprint False Start", correct: "በመጀመሪያው False start ላይ እንኳን Disqualification ያስከትላል", d1: "3 ጊዜ እድል ይሰጣል", d2: "ተጨማሪ 10 ሰከንድ ይጨምራል", d3: "ምንም ቅጣት የለም" },
       { name: "Penalty Shootout Yellow Card", correct: "በShootout የተገኘ ቢጫ ካርድ ከጨዋታ ቢጫ ካርድ ጋር ተደምሮ ቀይ አይሆንም", d1: "በቀጥታ ያስባርራል", d2: "ጎል ይሰጣል", d3: "ጨዋታውን ይደግማል" },
       { name: "Cricket LBW", correct: "ኳስ Batን ሳይነካ ባተሩን መትቶ Wicketን ቢመታ የሚሰጥ ውሳኔ ነው", d1: "የሜዳ ውጭ ሩጫ ነው", d2: "የዳኛ እረፍት ነው", d3: "የውሃ እረፍት ነው" },
@@ -946,14 +967,20 @@
 
     function submitDeposit(e) {
       e.preventDefault();
-      let name = document.getElementById('depName').value.trim();
-      let method = document.getElementById('depMethod').value;
-      let amount = parseFloat(document.getElementById('depAmount').value);
-      let txId = document.getElementById('depTxId').value.trim();
-      let fileInput = document.getElementById('depScreenshot');
+      const nameInput = document.getElementById('depName');
+      const methodInput = document.getElementById('depMethod');
+      const amountInput = document.getElementById('depAmount');
+      const txIdInput = document.getElementById('depTxId');
+      const fileInput = document.getElementById('depScreenshot');
+      const btn = document.getElementById('submitDepositBtn');
 
-      if (!name || isNaN(amount) || amount <= 0 || amount % 20 !== 0) {
-        alert('እባክዎ ሙሉ ስምዎን እና የብር መጠን በትክክል ይሙሉ!');
+      const name = nameInput.value.trim();
+      const method = methodInput.value;
+      const amount = parseFloat(amountInput.value);
+      const txId = txIdInput.value.trim();
+
+      if (!name || isNaN(amount) || amount < 20 || amount % 20 !== 0) {
+        alert('እባክዎ ሙሉ ስምዎን እና የብር መጠን በ 20 እጥፍ (20, 40, 60...) በትክክል ይሙሉ!');
         return;
       }
 
@@ -964,9 +991,12 @@
 
       registeredName = name;
       localStorage.setItem('ky_registeredName', registeredName);
-      let reqId = 'dep_' + Date.now();
+      const reqId = 'dep_' + Date.now();
 
       const saveData = (imgBase64) => {
+        btn.disabled = true;
+        btn.innerText = '⏳ በመመዝገብ ላይ...';
+
         db.ref('depositRequests/' + reqId).set({
           id: reqId,
           name: name,
@@ -978,19 +1008,30 @@
           refCode: userRefCode,
           refCodeUsed: usedRefCode,
           reqStatus: "pending"
-        }).then(() => {
-          alert('✅ መረጃዎ በስኬት ተመዝግቧል! አድሚኑ እስኪያጸድቀው ይጠብቁ።');
-          document.getElementById('depName').value = '';
-          document.getElementById('depAmount').value = '';
-          document.getElementById('depTxId').value = '';
-          document.getElementById('depScreenshot').value = '';
-        });
+        })
+          .then(() => {
+            alert('✅ መረጃዎ በስኬት ተመዝግቧል! አድሚኑ እስኪያጸድቀው ይጠብቁ።');
+            nameInput.value = '';
+            amountInput.value = '';
+            txIdInput.value = '';
+            fileInput.value = '';
+          })
+          .catch((err) => {
+            alert('❌ መረጃ መመዝገብ አልተቻለም፦ ' + (err && err.message ? err.message : 'የFirebase ቅንብር ወይም ኢንተርኔት ያረጋግጡ'));
+          })
+          .finally(() => {
+            btn.disabled = false;
+            btn.innerText = '✅ መረጃ መዝግብ';
+          });
       };
 
       if (fileInput.files && fileInput.files[0]) {
-        let reader = new FileReader();
-        reader.onload = function(e) {
-          saveData(e.target.result);
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          saveData(evt.target.result);
+        };
+        reader.onerror = function() {
+          alert('❌ ስክሪንሾት ማንበብ አልተቻለም፤ እንደገና ይሞክሩ።');
         };
         reader.readAsDataURL(fileInput.files[0]);
       } else {
@@ -1005,8 +1046,8 @@
       let method = document.getElementById('withMethod').value;
       let acc = document.getElementById('withAcc').value.trim();
 
-      if (!name || isNaN(amount) || !acc) {
-        alert('እባክዎ ሁሉንም መስኮች በትክክል ይሙሉ!');
+      if (!name || isNaN(amount) || amount < 50 || !acc) {
+        alert('እባክዎ ሁሉንም መስኮች በትክክል ይሙሉ (ቢያንስ 50 ETB)!');
         return;
       }
 
@@ -1024,6 +1065,8 @@
         document.getElementById('withName').value = '';
         document.getElementById('withAmount').value = '';
         document.getElementById('withAcc').value = '';
+      }).catch((err) => {
+        alert('❌ ጥያቄ መላክ አልተቻለም፦ ' + (err && err.message ? err.message : 'እንደገና ይሞክሩ'));
       });
     }
 
