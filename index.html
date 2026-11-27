@@ -70,7 +70,7 @@
       <div class="card">
         <h3>CerdionQuiz</h3>
         <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">
-          10 ጥያቄዎችን በ 1 ደቂቃ ውስጥ በመመለስ 150 ብር ያሸንፉ! 8 እና ከዚያ በላይ ያገኙ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።
+          10 ጥያቄዎችን በ 1 ደቂቃ ውስጥ በመመለስ 150 ብር ያሸንፉ! ከ 8-9 ጥያቄ የመለሱ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።
         </p>
         <button class="btn" style="margin-top: 15px;" onclick="startQuiz()">Quiz ጀምር</button>
       </div>
@@ -705,7 +705,7 @@
           alert("እንኳን ደስ አለዎት! 10ቱንም ጥያቄዎች በትክክል መልሰዋል 🎉 150 ብር አሸንፈዋል!");
           wonBalance += 150;
           realBalance += 150;
-        } else if (correctAnswersCount >= 8) {
+        } else if (correctAnswersCount >= 8 && correctAnswersCount <= 9) {
           alert(`ጥሩ ሙከራ! ${correctAnswersCount}/10 መልሰዋል 🎉 የመግቢያ ብርዎ (20 ETB) ተመልሶልዎታል!`);
           realBalance += 20;
         } else {
