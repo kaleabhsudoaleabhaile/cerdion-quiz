@@ -70,7 +70,7 @@
       <div class="card">
         <h3>CerdionQuiz</h3>
         <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">
-          10 ጥያቄዎችን በ 1 ደቂቃ ውስጥ በመመለስ 150 ብር ያሸንፉ! ከ 8-9 ጥያቄ የመለሱ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።
+          10 ጥያቄዎችን በ 45 ሰከንድ ውስጥ በመመለስ 150 ብር ያሸንፉ! ከ 8-9 ጥያቄ የመለሱ ብራቸው ይመለሳል። የመግቢያ ሂሳብ 20 ETB።
         </p>
         <button class="btn" style="margin-top: 15px;" onclick="startQuiz()">Quiz ጀምር</button>
       </div>
@@ -80,7 +80,7 @@
     <div id="demoQuizPage" class="page">
       <div class="card">
         <h3>የመለማመጃ ኳይዝ (Demo Questions)</h3>
-        <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">10 ጥያቄዎችን በ 1 ደቂቃ ውስጥ መለማመድ ይችላሉ!</p>
+        <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">10 ጥያቄዎችን በ 45 ሰከንድ ውስጥ መለማመድ ይችላሉ!</p>
         <button class="btn" style="background: #d97706; margin-top: 15px;" onclick="startDemoQuiz()">የመለማመጃ ጥያቄ ጀምር</button>
       </div>
     </div>
@@ -120,7 +120,7 @@
       </div>
       <div class="card">
         <h3>የመለማመጃ ኳይዝ</h3>
-        <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">ያለ ክፍያ በ 1 ደቂቃ ውስጥ መለማመድ ይችላሉ!</p>
+        <p style="font-size: 13px; color: #94a3b8; margin-top: 5px;">ያለ ክፍያ በ 45 ሰከንድ ውስጥ መለማመድ ይችላሉ!</p>
         <button class="btn" style="background: #d97706; margin-top: 10px;" onclick="switchNavTab('demoQuizPage', document.getElementById('navDemo'))">Demo ኳይዝ ጀምር</button>
       </div>
     </div>
@@ -265,7 +265,7 @@
     <!-- QUIZ PLAY INTERFACE -->
     <div id="quizPlayPage" class="page">
       <div class="card">
-        <div class="timer-box" id="timerDisplay">ቀሪ ሰዓት: 01:00</div>
+        <div class="timer-box" id="timerDisplay">ቀሪ ሰዓት: 00:45</div>
         <h3 id="qCategory">CerdionQuiz ጥያቄዎች</h3>
         <p id="qText" style="font-size: 16px; margin: 15px 0; color: #f8fafc;">ጥያቄ እዚህ ይመጣል...</p>
         <div id="optionsContainer"></div>
@@ -567,75 +567,127 @@
       }
     }
 
-    // 🌟 AMHARIC + MATH QUESTIONS + NO-REPEAT LOGIC + ALWAYS 10 QUESTIONS
+    // 🌟 HARD AMHARIC + HARD MATH QUESTIONS + NO-REPEAT LOGIC (60 HARD AMHARIC + HARD MATH + 45s TIMER)
     let seenQuestionKeys = JSON.parse(localStorage.getItem('ky_seenQuestions') || '[]');
 
     const amharicQuestionsPool = [
-      { id: 'am_1', q: "የኢትዮጵያ ዋና ከተማ ማናት?", opts: ["ጎንደር", "አዲስ አበባ", "ባህር ዳር", "መቀሌ"], ans: 1 },
-      { id: 'am_2', q: "በአፍሪካ ቀንድ የሚገኝ እና የአፍሪካ ህብረት መቀመጫ የሆነች ሀገር የትኛዋ ናት?", opts: ["ኬንያ", "ኢትዮጵያ", "ሱዳን", "ዩጋንዳ"], ans: 1 },
-      { id: 'am_3', q: "የዓለማችን ረጅሙ ወንዝ የትኛው ነው?", opts: ["አማዞን", "አባይ (ናይል)", "ኮንጎ", "ሚሲሲፒ"], ans: 1 },
-      { id: 'am_4', q: "በኦሎምፒክ ታሪክ የመጀመሪያውን የወርቅ ሜዳሊያ ለኢትዮጵያ ያስገኘ አትሌት ማነው?", opts: ["ኃይሌ ገብረሥላሴ", "አበበ ቢቂላ", "ቀነኒሳ በቀለ", "ሚሩጽ ይፍጠር"], ans: 1 },
-      { id: 'am_5', q: "'Photosynthesis' በዋናነት ምንን ይገልጻል?", opts: ["የተግባር ፈጣን የለውጥ መጠን", "ተክሎች በብርሃን ኃይል ምግብ የሚያዘጋጁበት ሂደት", "የውሃ ፍሰት", "የብረት መቅላት"], ans: 1 },
-      { id: 'am_6', q: "የኮምፒዩተር ዋና ማዕከላዊ ማቀነባበሪያ ክፍል ምን ይባላል?", opts: ["RAM", "CPU", "GPU", "HDD"], ans: 1 },
-      { id: 'am_7', q: "በአንድ ባይት (Byte) ውስጥ ስንት ቢቶች (Bits) አሉ?", opts: ["4", "8", "16", "32"], ans: 1 },
-      { id: 'am_8', q: "የውሃ ኬሚካላዊ ቀመር (Formula) ማነው?", opts: ["CO2", "H2O", "NaCl", "O2"], ans: 1 },
-      { id: 'am_9', q: "የብርሃን ፍጥነት በሰከንድ በግምት ስንት ነው?", opts: ["300,000 ኪ.ሜ", "1,500 ኪ.ሜ", "340 ሜትር", "100,000 ኪ.ሜ"], ans: 0 },
-      { id: 'am_10', q: "በእግር ኳስ ጨዋታ በአንድ ቡድን ውስጥ በሜዳ ላይ የሚጫወቱ ተጫዋቾች ብዛት ስንት ነው?", opts: ["9", "10", "11", "12"], ans: 2 },
-      { id: 'am_11', q: "የዓለማችን ትልቁ ውቅያኖስ የትኛው ነው?", opts: ["የህንድ ውቅያኖስ", "የአትላንቲክ ውቅያኖስ", "የፓስፊክ ውቅያኖስ", "የአርክቲክ ውቅያኖስ"], ans: 2 },
-      { id: 'am_12', q: "በአንድ ዓመት ውስጥ ስንት ወራት አሉ?", opts: ["10", "11", "12", "13"], ans: 2 },
-      { id: 'am_13', q: "የሰው ልጅ ልብ በመደበኛ ስንት ክፍሎች (Chambers) አሉት?", opts: ["2", "3", "4", "6"], ans: 2 },
-      { id: 'am_14', q: "የኢትዮጵያ ብሔራዊ ምንዛሬ ምን ይባላል?", opts: ["ዶላር", "ብር (ETB)", "ሺሊንግ", "ፓውንድ"], ans: 1 },
-      { id: 'am_15', q: "ለፀሐይ በጣም ቅርብ የሆነችው ፕላኔት የትኛዋ ናት?", opts: ["ማርስ", "ሜርኩሪ", "ቬነስ", "ሳተርን"], ans: 1 },
-      { id: 'am_16', q: "በዓለም ላይ በህዝብ ብዛት ቀዳሚ የሆነችው ሀገር የትኛዋ ናት?", opts: ["ቻይና", "ህንድ", "አሜሪካ", "ኢንዶኔዥያ"], ans: 1 },
-      { id: 'am_17', q: "የ 'DNA' ዋና ተግባር ምንድን ነው?", opts: ["የኃይል ማመንጨት", "የዘር ውርስ መረጃን መያዝ", "የደም ዝውውር", "የምግብ መፈጨት"], ans: 1 },
-      { id: 'am_18', q: "በኮምፒዩተር ሳይንስ 'Algorithm' ማለት ምን ማለት ነው?", opts: ["የሃርድዌር ስብስብ", "ችግርን ለመፍታት የተደራጀ የደረጃዎች ስብስብ", "የስክሪን ጥራት", "የባትሪ መጠን"], ans: 1 },
-      { id: 'am_19', q: "የኢትዮጵያ ከፍተኛው ተራራ የትኛው ነው?", opts: ["ቱሉ ዲምቱ", "ራስ ዳሸን", "ባቱ ተራራ", "ኤርታሌ"], ans: 1 },
-      { id: 'am_20', q: "በአንድ ደቂቃ ውስጥ ስንት ሰከንዶች አሉ?", opts: ["30", "45", "60", "100"], ans: 2 },
-      { id: 'am_21', q: "'Diffusion' ቅንጣቶች ከየት ወደየት እንዲሰራጩ ያደርጋል?", opts: ["ከዝቅተኛ ወደ ከፍተኛ", "ከከፍተኛ ኮንሰንትሬሽን ወደ ዝቅተኛ", "በእኩል መጠን ብቻ", "አይሰራጭም"], ans: 1 },
-      { id: 'am_22', q: "'Osmosis' የትኛውን ንጥረ ነገር ንቅናቄ ይገልጻል?", opts: ["የውሃ በከፊል የሚያሳልፍ ሽፋን በኩል መንቀሳቀስ", "የጋዝ ንቅናቄ", "የብረት ሙቀት", "የአፈር መሸርሸር"], ans: 0 },
-      { id: 'am_23', q: "'Prime number' የሚባለው ቁጥር ባህሪ ምንድን ነው?", opts: ["በሁሉም ቁጥሮች የሚካፈል", "ከ1 በላይ በ1ና በራሱ ብቻ የሚካፈል ሙሉ ቁጥር", "ሁልጊዜ ዜሮ የሆነ", "በ2 ብቻ የሚካፈል"], ans: 1 },
-      { id: 'am_24', q: "የ 'Newton's first law' ምንን ያብራራል?", opts: ["ኃይል ከጅምላ ጋር እኩል መሆኑን", "ውጫዊ ኃይል ካልገባ ነገር የእረፍት ወይም የቋሚ ፍጥነት ሁኔታውን ይጠብቃል", "ስበት ከፍጥነት ጋር ይጨምራል", "ሙቀት ከብርሃን ጋር"], ans: 1 },
-      { id: 'am_25', q: "በኬሚስትሪ የ 'pH' መለኪያ ምንን ያሳያል?", opts: ["የሙቀት መጠንን", "የመፍትሄ አሲዳማነት ወይም ቤዝነትን", "የግፊት መጠን", "የድምጽ ፍጥነት"], ans: 1 },
-      { id: 'am_26', q: "የምድር ስበት ቋሚ (Gravity) በግምት ስንት ነው?", opts: ["9.8 m/s²", "3.14 m/s", "300,000 km/s", "1.6 m/s²"], ans: 0 },
-      { id: 'am_27', q: "የኢትዮጵያ የሰዓት አቆጣጠር ከምዕራባውያን (GMT+3) በምን ያህል ይለያል?", opts: ["6 ሰዓት", "3 ሰዓት", "1 ሰዓት", "12 ሰዓት"], ans: 0 },
-      { id: 'am_28', q: "በአንድ ኪሎግራም ውስጥ ስንት ግራም አለ?", opts: ["100", "500", "1000", "10000"], ans: 2 },
-      { id: 'am_29', q: "የቀስተ ደመና (Rainbow) ቀለማት ብዛት ስንት ነው?", opts: ["5", "6", "7", "8"], ans: 2 },
-      { id: 'am_30', q: "የፀሐይ ብርሃን ወደ ምድር ለመድረስ በግምት ምን ያህል ጊዜ ይወስዳል?", opts: ["8 ሰከንድ", "8 ደቂቃ ገደማ", "8 ሰዓት", "8 ቀን"], ans: 1 }
+      { id: 'am_1', q: "በ1888 ዓ.ም በተካሄደው የዓድዋ ጦርነት ወቅት የጣሊያን ጦርን በዋናነት የመሩት ጄኔራል ማን ነበሩ?", opts: ["ባራቲየሪ", "ግራዚያኒ", "ባዶሊዮ", "አሪሞንዲ"], ans: 0 },
+      { id: 'am_2', q: "በኬሚስትሪ ውስጥ የ 'Gold' (ወርቅ) ኬሚካላዊ ምልክት (Symbol) ማነው?", opts: ["Go", "Ag", "Au", "Gd"], ans: 2 },
+      { id: 'am_3', q: "በየትኛው የኢትዮጵያ ክልል ውስጥ የሰሜን ተራሮች ብሔራዊ ፓርክ ይገኛል?", opts: ["ኦሮሚያ", "አማራ", "ደቡብ ኢትዮጵያ", "ትግራይ"], ans: 1 },
+      { id: 'am_4', q: "የ 'Half-life' (ግማሽ ህይወት) ጽንሰ-ሀሳብ በዋናነት ከየትኛው መስክ ጋር ይዛመዳል?", opts: ["ራዲዮአክቲቭ መበላሸት", "ኤሌክትሮማግኔቲዝም", "ኦፕቲክስ", "ቴርሞዳይናሚክስ"], ans: 0 },
+      { id: 'am_5', q: "በዓለም ላይ በስፋት ሦስተኛዋ የሆነች ውቅያኖስ የትኛዋ ናት?", opts: ["የአትላንቲክ ውቅያኖስ", "የህንድ ውቅያኖስ", "የደቡብ ውቅያኖስ", "የአርክቲክ ውቅያኖስ"], ans: 1 },
+      { id: 'am_6', q: "በኮምፒዩተር አርክቴክቸር ውስጥ 'Cache Memory' ዋና ዓላማ ምንድን ነው?", opts: ["ቋሚ ፋይሎችን ለዘላለም ማከማቸት", "በተደጋጋሚ ጥቅም ላይ የሚውሉ መረጃዎችን በፍጥነት ለCPU ማቅረብ", "የግራፊክስ ቀለም መቆጣጠር", "የኔትወርክ IP አድራሻ መመደብ"], ans: 1 },
+      { id: 'am_7', q: "በባዮሎጂ ውስጥ 'Mitochondria' ምን ተብሎ ይጠራል?", opts: ["የፕሮቲን ፋብሪካ", "የሴል የኃይል ማመንጫ (Powerhouse)", "የጄኔቲክ ማዕከል", "የቆሻሻ ማጣሪያ"], ans: 1 },
+      { id: 'am_8', q: "የአክሱም ሥርወ መንግሥት የወርቅ ዘመን በነበረበት ጊዜ በንጉሥ ኢዛና ዘመን የክርስትና እምነትን ያስተዋወቁት ማን ነበሩ?", opts: ["አቡነ ተክለ ሃይማኖት", "ፍሬምናጦስ (አባ ሰላማ)", "አቡነ አረጋዊ", "ሊቃውንት ዘ-ኢትዮጵያ"], ans: 1 },
+      { id: 'am_9', q: "በፊዚክስ ውስጥ የኤሌክትሪክ መቋቋም (Resistance) መለኪያ አሃድ ምንድን ነው?", opts: ["Volt", "Ampere", "Ohm", "Watt"], ans: 2 },
+      { id: 'am_10', q: "የስዊዝ ካናል የትኞቹን ሁለት ዋና ዋና የውሃ አካላት ያገናኛል?", opts: ["ቀይ ባህር እና ሜዲትራኒያን ባህር", "የህንድ ውቅያኖስ እና ቀይ ባህር", "ሜዲትራኒያን ባህር እና ጥቁር ባህር", "አትላንቲክ እና ፓስፊክ"], ans: 0 },
+      { id: 'am_11', q: "በሰው አካል ውስጥ ትልቁ የውስጥ አካል (Internal Organ) የትኛው ነው?", opts: ["ሳንባ", "ጉበት", "ኩላሊት", "አንጎል"], ans: 1 },
+      { id: 'am_12', q: "በኢትዮጵያ ታሪክ 'ዘመነ መሳፍንት' በግምት ለምን ያህል ዓመታት ቆይቷል?", opts: ["ከ30 ዓመት ያላነሰ", "ከ80 እስከ 100 ዓመት ገደማ", "ከ200 ዓመት በላይ", "15 ዓመት ብቻ"], ans: 1 },
+      { id: 'am_13', q: "የ 'Avogadro's number' በግምት ስንት ነው?", opts: ["6.022 × 10²³", "3.14 × 10⁸", "9.81 × 10⁹", "1.602 × 10⁻¹⁹"], ans: 0 },
+      { id: 'am_14', q: "በጂኦግራፊ ውስጥ የ'Equinox' ክስተት በዓመት ስንት ጊዜ ይከሰታል?", opts: ["1 ጊዜ", "2 ጊዜ", "3 ጊዜ", "4 ጊዜ"], ans: 1 },
+      { id: 'am_15', q: "በኔትወርኪንግ ውስጥ 'HTTP' በነባሪነት የሚጠቀመው የPort ቁጥር ስንት ነው?", opts: ["21", "22", "80", "443"], ans: 2 },
+      { id: 'am_16', q: "በኬሚስትሪ ውስጥ pH ዋጋው ከ7 በታች የሆነ መፍትሄ ምን ይባላል?", opts: ["Base (ቤዝ)", "Acid (አሲድ)", "Neutral (ገለልተኛ)", "Salt (ጨው)"], ans: 1 },
+      { id: 'am_17', q: "የባለ ሁለት ቅጠል ተክሎች (Dicotyledons) ዋና ባህሪ የትኛው ነው?", opts: ["የተበታተነ የቫስኩላር ቲሹ", "ሁለት የዘር ቅጠሎች (Cotyledons) እና የተጣመረ የቅጠል መስመር", "አበባ አለማፍራት", "ሥር አለመኖር"], ans: 1 },
+      { id: 'am_18', q: "የ'Tectonic plates' መንቀሳቀስ በዋናነት ምንን ያስከትላል?", opts: ["የመሬት መንቀጥቀጥ እና እሳተ ገሞራ", "የውቅያኖስ ማዕበል ብቻ", "የደመና መፈጠር", "የአፈር ለምነት መጨመር"], ans: 0 },
+      { id: 'am_19', q: "በኮምፒዩተር ፕሮግራሚንግ ውስጥ 'Recursion' ምን ማለት ነው?", opts: ["ሉፕን ማጥፋት", "አንድ ፋንክሽን ራሱን በራሱ መጥራቱ", "ዳታቤዝ መፍጠር", "ኮድ ማጠናቀር"], ans: 1 },
+      { id: 'am_20', q: "የእንግሊዝ ፊደል 'Z' በASCII ኮድ (Decimal) ውስጥ ስንት ነው?", opts: ["65", "90", "97", "122"], ans: 1 },
+      { id: 'am_21', q: "በሰው ደም ውስጥ ኦክስጅንን የሚሸከም ፕሮቲን የትኛው ነው?", opts: ["Insulin", "Hemoglobin", "Keratin", "Melanin"], ans: 1 },
+      { id: 'am_22', q: "የ 'Kilobyte' (በባይነሪ ሲስተም 1 KiB) ትክክለኛ የባይቶች ብዛት ስንት ነው?", opts: ["1,000 Bytes", "1,024 Bytes", "2,048 Bytes", "512 Bytes"], ans: 1 },
+      { id: 'am_23', q: "በዓለም ላይ በጣም ጥልቅ የሆነ የውቅያኖስ ቦይ (Trench) የትኛው ነው?", opts: ["Tonga Trench", "Mariana Trench", "Java Trench", "Philippine Trench"], ans: 1 },
+      { id: 'am_24', q: "የ 'Newton's second law' ቀመር በትክክል የሚገለጸው በየትኛው ነው?", opts: ["F = m × a", "E = m × c²", "V = I × R", "P = m × v"], ans: 0 },
+      { id: 'am_25', q: "በባዮሎጂ ውስጥ በRNA ውስጥ ከDNA የሚለየው ናይትሮጅነስ ቤዝ የትኛው ነው?", opts: ["Adenine", "Guanine", "Uracil", "Cytosine"], ans: 2 },
+      { id: 'am_26', q: "የአፍሪካ ህብረት (OAU በወቅቱ) በ1955 ዓ.ም (1963 G.C) የተመሠረተው በየትኛው ከተማ ነበር?", opts: ["ካይሮ", "አዲስ አበባ", "ላጎስ", "አክራ"], ans: 1 },
+      { id: 'am_27', q: "የ 'Ohm's law' በትክክል የትኛውን ግንኙነት ይገልጻል?", opts: ["V = I × R", "P = V / I", "I = V × R", "R = V × I"], ans: 0 },
+      { id: 'am_28', q: "በዓለም ላይ በጣም ረጅም የተራራ ሰንሰለት (Mountain Range) የትኛው ነው?", opts: ["Himalayas", "Andes", "Rockies", "Alps"], ans: 1 },
+      { id: 'am_29', q: "በኮምፒዩተር ሳይንስ 'Binary Search' ለመጠቀም ዝርዝሩ (Array) ምን መሆን አለበት?", opts: ["የተደረደረ (Sorted)", "ባዶ (Empty)", "ባለ ሁለት ልኬት", "በስም ብቻ የተሰየመ"], ans: 0 },
+      { id: 'am_30', q: "የውሃ ፍላት ነጥብ በKelvin ልኬት በግምት ስንት ነው?", opts: ["100 K", "273.15 K", "373.15 K", "0 K"], ans: 2 },
+      { id: 'am_31', q: "የሰው አካል በአንድ ጊዜ የሚያስተናግደው የክሮሞዞሞች ጥንድ ብዛት ስንት ነው?", opts: ["22 ጥንድ", "23 ጥንድ", "24 ጥንድ", "46 ጥንድ"], ans: 1 },
+      { id: 'am_32', q: "በኬሚስትሪ ውስጥ የ 'Sodium' (ሶዲየም) ኬሚካላዊ ምልክት ምንድን ነው?", opts: ["So", "Sd", "Na", "No"], ans: 2 },
+      { id: 'am_33', q: "የ 'SQL' ዋና ተግባር በኮምፒዩተር ሲስተም ምንድን ነው?", opts: ["የግራፊክስ ዲዛይን ማድረግ", "ዳታቤዝን መጠየቅ፣ ማስገባት እና ማስተዳደር", "የኦፕሬቲንግ ሲስተም መጫን", "የኢንተርኔት ፍጥነት መለካት"], ans: 1 },
+      { id: 'am_34', q: "በኢትዮጵያ የታሪክ ዘመናት ውስጥ 'ጎንደር' ለረጅም ጊዜ የንጉሣዊ መቀመጫ ሆና ያገለገለችው ከየትኛው ክፍለ ዘመን ጀምሮ ነው?", opts: ["ከ15ኛው መ.ክ.ዘ", "ከ17ኛው መ.ክ.ዘ", "ከ19ኛው መ.ክ.ዘ", "ከ20ኛው መ.ክ.ዘ"], ans: 1 },
+      { id: 'am_35', q: "የ'Kinetic energy' ቀመር የትኛው ነው?", opts: ["½ m v²", "m g h", "F × d", "q × V"], ans: 0 },
+      { id: 'am_36', q: "በጂኦግራፊ ውስጥ የ'Prime Meridian' (0° Longitude) የሚያልፈው በየትኛው ከተማ አቅራቢያ ነው?", opts: ["ፓሪስ", "ግሪንዊች (ለንደን)", "ሮም", "ካይሮ"], ans: 1 },
+      { id: 'am_37', q: "በባዮሎጂ ውስጥ ፕሮቲን የሚመረተው በየትኛው የሴል ክፍል ውስጥ ነው?", opts: ["Ribosome", "Lysosome", "Golgi apparatus", "Vacuole"], ans: 0 },
+      { id: 'am_38', q: "የ 'HTTPS' ደህንነት የሚያረጋግጠው በየትኛው ፕሮቶኮል በመታገዝ ነው?", opts: ["FTP", "TLS / SSL", "SMTP", "Telnet"], ans: 1 },
+      { id: 'am_39', q: "በኬሚስትሪ ውስጥ ውሃ ከኦክስጅን እና ከሃይድሮጅን ሲፈጠር ያለው የቦንድ አይነት ምንድን ነው?", opts: ["Ionic bond", "Covalent bond", "Metallic bond", "Hydrogen bond ብቻ"], ans: 1 },
+      { id: 'am_40', q: "በአፍሪካ ውስጥ በቆዳ ስፋት ትልቋ ሀገር የትኛዋ ናት?", opts: ["ደቡብ አፍሪካ", "አልጄሪያ", "ዲሞክራቲክ ሪፐብሊክ ኮንጎ", "ሱዳን"], ans: 1 },
+      { id: 'am_41', q: "የብርሃን ሞገድ ርዝመት (Wavelength) ከሬዲዮ ሞገድ ጋር ሲነጻጸር ምን ይላል?", opts: ["በጣም አጭር ነው", "በጣም ረጅም ነው", "እኩል ነው", "ሞገድ የለውም"], ans: 0 },
+      { id: 'am_42', q: "በኮምፒዩተር ሳይንስ 'LIFO' (Last In, First Out) መርህ የሚከተለው የውሂብ መዋቅር የትኛው ነው?", opts: ["Queue", "Stack", "Linked List", "Tree"], ans: 1 },
+      { id: 'am_43', q: "በሰው ኩላሊት ውስጥ ደምን የሚያጣሩ ጥቃቅን ክፍሎች ምን ይባላሉ?", opts: ["Neurons", "Nephrons", "Alveoli", "Axons"], ans: 1 },
+      { id: 'am_44', q: "የ 'Thermodynamics' ሁለተኛ ሕግ በዋናነት ምንን ይገልጻል?", opts: ["ኃይል አይፈጠርም አይጠፋም", "የሙቀት ፍሰት ከሞቃት ወደ ቀዝቃዛ ይሄዳል እና Entropy ይጨምራል", "ግፊት ከሙቀት ጋር እኩል ነው", "ክብደት አይለወጥም"], ans: 1 },
+      { id: 'am_45', q: "የ 'Iron' (ብረት) ኬሚካላዊ ምልክት ማነው?", opts: ["Ir", "In", "Fe", "Io"], ans: 2 },
+      { id: 'am_46', q: "በዓለም ላይ በጣም ድርቅ ያለበት እና ትልቁ ሞቃታማ በረሃ የትኛው ነው?", opts: ["Gobi", "Sahara", "Kalahari", "Atacama"], ans: 1 },
+      { id: 'am_47', q: "የ 'IPv6' አድራሻ በስንት ቢት (Bits) ይወከላል?", opts: ["32 bits", "64 bits", "128 bits", "256 bits"], ans: 2 },
+      { id: 'am_48', q: "በሳንባ ውስጥ የጋዝ ልውውጥ የሚከናወንባቸው ጥቃቅን የአየር ከረጢቶች ምን ይባላሉ?", opts: ["Bronchi", "Alveoli", "Trachea", "Diaphragm"], ans: 1 },
+      { id: 'am_49', q: "የድምጽ ፍጥነት በአየር ውስጥ ከብረት (Steel) ጋር ሲነጻጸር እንዴት ነው?", opts: ["በጣም ዝግተኛ ነው", "በጣም ፈጣን ነው", "እኩል ነው", "በአየር ውስጥ አይጓዝም"], ans: 0 },
+      { id: 'am_50', q: "በኬሚስትሪ ውስጥ የ 'Carbon' አቶሚክ ቁጥር (Atomic Number) ስንት ነው?", opts: ["4", "6", "8", "12"], ans: 1 },
+      { id: 'am_51', q: "በዓለም ላይ በጣም ዝቅተኛ ሙቀት የተመዘገበበት አህጉር የትኛው ነው?", opts: ["አውሮፓ", "አንታርክቲካ", "ሰሜን አሜሪካ", "እስያ"], ans: 1 },
+      { id: 'am_52', q: "በኮምፒዩተር ኔትወርክ ውስጥ 'MAC Address' በOSI ሞዴል በየትኛው Layer ይሰራል?", opts: ["Physical Layer", "Data Link Layer", "Network Layer", "Application Layer"], ans: 1 },
+      { id: 'am_53', q: "በሰው አንጎል ውስጥ ሚዛንን እና የጡንቻ ቅንጅትን የሚቆጣጠረው ክፍል የትኛው ነው?", opts: ["Cerebellum", "Medulla", "Hypothalamus", "Pons"], ans: 0 },
+      { id: 'am_54', q: "የ'Frequency' (ድግግሞሽ) መለኪያ አሃድ ምንድን ነው?", opts: ["Joule", "Hertz", "Newton", "Pascal"], ans: 1 },
+      { id: 'am_55', q: "የ'Potassium' (ፖታሲየም) ኬሚካላዊ ምልክት ማነው?", opts: ["Po", "Pt", "K", "P"], ans: 2 },
+      { id: 'am_56', q: "የላሊበላ ውቅር አብያተ ክርስቲያናት የተፈለፈሉት በዋናነት ከምን ዓይነት ድንጋይ ነው?", opts: ["ከእብነ በረድ (Marble)", "ከቮልካኒክ ቀይ ድንጋይ (Scoria / Basalt)", "ከኖራ ድንጋይ", "ከአሸዋ ድንጋይ"], ans: 1 },
+      { id: 'am_57', q: "በፕሮግራሚንግ ውስጥ 'Big O Notation' የአንድ Algorithm ምንን ለመለካት ይጠቅማል?", opts: ["የፋይል መጠንን", "የጊዜ እና የማህደረ ትውስታ ውስብስብነት (Complexity)", "የስክሪን ፍጥነትን", "የባትሪ ፍጆታን"], ans: 1 },
+      { id: 'am_58', q: "የሰው የደም ቡድን (Blood Type) የሚወሰነው በዋናነት በየትኛው ላይ በሚገኙ Antigens ነው?", opts: ["በቀይ የደም ሴሎች (RBCs)", "በነጭ የደም ሴሎች", "በፕላዝማ ብቻ", "በፕሌትሌቶች"], ans: 0 },
+      { id: 'am_59', q: "የግፊት (Pressure) መለኪያ አሃድ በSI ሲስተም ምንድን ነው?", opts: ["Bar", "Pascal", "Atm", "Torr"], ans: 1 },
+      { id: 'am_60', q: "የ'Silver' (ብር) ኬሚካላዊ ምልክት ማነው?", opts: ["Si", "Sv", "Ag", "Au"], ans: 2 }
     ];
 
     function generateUnseenMathQuestions(count = 4, excludedKeys = new Set()) {
-      const operators = [
-        { sym: '+', fn: (a, b) => a + b },
-        { sym: '-', fn: (a, b) => a - b },
-        { sym: '×', fn: (a, b) => a * b }
-      ];
       const list = [];
       let safetyCounter = 0;
 
-      while (list.length < count && safetyCounter < 1000) {
+      while (list.length < count && safetyCounter < 1500) {
         safetyCounter++;
-        const op = operators[Math.floor(Math.random() * operators.length)];
-        let a = Math.floor(Math.random() * 85) + 10;
-        let b = op.sym === '×' ? Math.floor(Math.random() * 14) + 2 : Math.floor(Math.random() * 85) + 10;
-        if (op.sym === '-' && b > a) [a, b] = [b, a];
+        const mode = Math.floor(Math.random() * 4);
+        let qId = '';
+        let qText = '';
+        let correctAns = 0;
 
-        const qId = `math_${a}_${op.sym}_${b}`;
+        if (mode === 0) {
+          let a = Math.floor(Math.random() * 700) + 250;
+          let b = Math.floor(Math.random() * 200) + 50;
+          qId = `math_sub_${a}_${b}`;
+          qText = `ስንት ነው፦ ${a} - ${b} = ?`;
+          correctAns = a - b;
+        } else if (mode === 1) {
+          let a = Math.floor(Math.random() * 25) + 12;
+          let b = Math.floor(Math.random() * 20) + 11;
+          qId = `math_mul_${a}_${b}`;
+          qText = `ስንት ነው፦ ${a} × ${b} = ?`;
+          correctAns = a * b;
+        } else if (mode === 2) {
+          let a = Math.floor(Math.random() * 650) + 200;
+          let b = Math.floor(Math.random() * 650) + 150;
+          qId = `math_add_${a}_${b}`;
+          qText = `ስንት ነው፦ ${a} + ${b} = ?`;
+          correctAns = a + b;
+        } else {
+          let start = Math.floor(Math.random() * 20) + 5;
+          let stepInc = Math.floor(Math.random() * 4) + 2;
+          let n1 = start;
+          let n2 = n1 + stepInc;
+          let n3 = n2 + stepInc * 2;
+          let n4 = n3 + stepInc * 3;
+          correctAns = n4 + stepInc * 4;
+          qId = `math_seq_${start}_${stepInc}`;
+          qText = `ቀጣዩ ቁጥር ስንት ነው፦ ${n1}, ${n2}, ${n3}, ${n4}, ?`;
+        }
+
         if (seenQuestionKeys.includes(qId) || excludedKeys.has(qId)) continue;
         excludedKeys.add(qId);
 
-        const correctAns = op.fn(a, b);
-        const qText = `ስንት ነው፦ ${a} ${op.sym} ${b} = ?`;
-
         const optionsSet = new Set([correctAns]);
         let guard = 0;
-        while (optionsSet.size < 4 && guard < 100) {
+        while (optionsSet.size < 4 && guard < 120) {
           guard++;
-          let offset = Math.floor(Math.random() * 12) + 1;
+          let stepDiff = Math.max(2, Math.floor(Math.abs(correctAns) * 0.05));
+          let offset = Math.floor(Math.random() * (stepDiff * 3)) + 1;
           if (Math.random() < 0.5) offset = -offset;
           optionsSet.add(correctAns + offset);
         }
         while (optionsSet.size < 4) {
-          optionsSet.add(correctAns + optionsSet.size * 5);
+          optionsSet.add(correctAns + optionsSet.size * 7);
         }
 
         const opts = Array.from(optionsSet).sort(() => Math.random() - 0.5).map(String);
@@ -654,7 +706,7 @@
     let currentQIndex = 0;
     let correctAnswersCount = 0;
     let timerInterval = null;
-    let timeLeft = 60;
+    let timeLeft = 45;
     let isQuizActive = false;
     let activeQuizQuestions = [];
 
@@ -683,8 +735,9 @@
     function beginQuizSession() {
       currentQIndex = 0;
       correctAnswersCount = 0;
-      timeLeft = 60;
+      timeLeft = 45;
       isQuizActive = true;
+      document.getElementById('timerDisplay').innerText = 'ቀሪ ሰዓት: 00:45';
 
       let unseenAmharic = amharicQuestionsPool.filter(q => !seenQuestionKeys.includes(q.id));
       if (unseenAmharic.length < 6) {
@@ -711,7 +764,7 @@
           seenQuestionKeys.push(item.id);
         }
       });
-      localStorage.setItem('ky_seenQuestions', JSON.stringify(seenQuestionKeys.slice(-2500)));
+      localStorage.setItem('ky_seenQuestions', JSON.stringify(seenQuestionKeys.slice(-3000)));
 
       activeQuizQuestions = combined.map((item, i) => ({
         q: `${i + 1}. ${item.q}`,
